@@ -1,0 +1,19 @@
+Figma Link 3.1.0（310）  |  Mac 一键上传
+目标仓库  https://github.com/Jarvis126/20261225_Figma-Link
+分支      main（公开仓库）
+
+1. 解压整个 ZIP，保持三个文件与源码文件夹的相对位置。
+2. 在 Finder 中双击 Upload-to-GitHub.command。它会先核对每个文件，使用这台 Mac 上的 Git 推送源码与文档。
+3. 首次连接时，按终端提示登录有仓库写入权限的 GitHub 账号。脚本优先使用已登录的 GitHub CLI、可用的 SSH 或现有 HTTPS 凭据。若安装了 gh 但尚未登录，可按提示在浏览器授权。仅登录网页可能仍需 Git 授权。
+4. 看到「上传成功」或「main 已包含本次发布的全部文件」后打开仓库，首页应显示 Figma Link 3.1.0 的说明、目录和示例。
+
+本包用于上传仓库。若要查看源码，请先打开 20261225_Figma-Link/README.md。个人 Mac 的实际配置和安装包未包含在本包中。
+
+常见情况
+
+• 提示缺少 Git 时，在终端执行 xcode-select --install，完成安装后重试。若 Finder 阻止脚本启动，请先核对脚本内容和来源，按 Mac 的安全管理要求操作。也可在已信任该脚本的前提下，在终端进入解压目录后运行 bash Upload-to-GitHub.command。
+• Git HTTPS 提示输入 Password 时，使用具有目标仓库 Contents 读写权限的访问令牌。请在本机授权，不要把令牌粘贴进聊天、源码或脚本。已装 GitHub CLI 时也可以先执行 gh auth login，再重新双击。
+• 提示远端冲突时，先核对远端改动。脚本只允许扩写仓库的初始 README。其他同名文件如有差异，会停止，不会强推。若仓库禁止直接写入 main，需要遵守其分支保护规则。
+• 提示清单校验失败时，重新解压原 ZIP。脚本只上传 SHA256SUMS 中列出的原始文件，额外文件会被忽略。脚本、清单与本说明均不会进入仓库。
+• 上传会生成一条本地提交，使用本机 Git 配置的提交者姓名和邮箱。若本机缺少相应配置，脚本使用 Figma Link Release 和 release@figma-link.invalid 作为默认值，仅作用于本次提交。
+• 请勿把本 ZIP 直接拖到 GitHub 上传页。那样仓库里只会出现压缩文件。若改用网页，请进入解压后的 20261225_Figma-Link 文件夹，选择其全部内容（含隐藏的 .gitignore 和 .gitattributes），上传到仓库根目录。

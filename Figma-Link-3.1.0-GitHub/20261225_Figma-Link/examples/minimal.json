@@ -1,0 +1,26 @@
+{
+  "name": "Figma Link 导入示例",
+  "requestId": "demo-board-001",
+  "mode": "pending",
+  "frames": [
+    {
+      "type": "FRAME",
+      "name": "欢迎",
+      "width": 320,
+      "height": 180,
+      "fill": "#17253B",
+      "children": [
+        {
+          "type": "RECT",
+          "name": "装饰条",
+          "x": 24,
+          "y": 80,
+          "width": 100,
+          "height": 20,
+          "radius": 10,
+          "fill": "#6CE4C0"
+        }
+      ]
+    }
+  ]
+}

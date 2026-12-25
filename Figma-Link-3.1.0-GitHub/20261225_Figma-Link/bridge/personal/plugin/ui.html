@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+:root{--bg:var(--figma-color-bg,#2c2c2e);--text:var(--figma-color-text,#fff);--muted:var(--figma-color-text-secondary,#c2c2c5);--line:var(--figma-color-border,#49494e);--tile:var(--figma-color-bg-secondary,#39393c);--link:var(--figma-color-text-brand,#99c6ff)}
+body{margin:0;background:var(--bg);color:var(--text);font:12px/1.5 Inter,-apple-system,"PingFang SC",sans-serif}
+[hidden]{display:none!important}
+header,.line,.context,.job,.title{display:flex;align-items:center;gap:8px}
+header{height:45px;position:sticky;top:0;padding:0 8px 0 11px;background:var(--bg);z-index:2;gap:1px}
+button,input,select{font:inherit;background:transparent;border-radius:6px;color:inherit;border:1px solid var(--line);padding:7px 10px;min-width:0}
+button{cursor:pointer;white-space:nowrap;font-weight:500}
+button:hover{background:var(--tile)}
+button:disabled{opacity:.52;cursor:default}
+button:focus-visible,input:focus,select:focus{outline:2px solid #548aff;outline-offset:-2px}
+input,select{width:100%;background:var(--bg)}
+label{display:block;font-size:11px;color:var(--muted);margin:9px 0 4px}
+header button,.link,.title button,.job button:first-child{border:0}
+header button{display:flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;color:var(--muted)}
+header #toggle{height:34px;justify-content:flex-start;gap:6px;flex:1;color:inherit}
+#toggle:hover,.job button:first-child:hover{background:transparent}
+strong{font-size:13px;letter-spacing:-.2px}
+small{display:block;color:var(--muted);font-size:11px;font-weight:400}
+header small{font-size:10px}
+#status{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:11px;overflow:hidden;text-overflow:ellipsis}
+#status:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#f4ac43}
+#status.ok:before{background:#26c28d}
+#badge{font-size:10px;min-width:17px;padding:1px 4px;text-align:center;border-radius:20px;color:#fff;background:#346af5}
+.mini header{height:41px;padding:0 11px}
+.mini #toggle{cursor:pointer}
+.mini header :is(small,#close,#min),.mini section{display:none}
+section{padding:13px 14px 14px;border-top:1px solid var(--line)}
+.context{gap:10px}
+.context svg{color:var(--link);flex:none}
+.context div,.job button:first-child{flex:1;min-width:0;text-align:left;padding:0}
+.context strong,.context small,.job b,.job small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.context small,.job small{margin-top:2px}
+p{color:var(--muted);overflow-wrap:anywhere;margin:8px 0;line-height:1.6}
+#alert{color:var(--figma-color-text-danger,#ffa99f)}
+p:empty{display:none}
+#confirmTitle{font-size:14px}
+.line{margin-top:13px}
+.line button:last-child{flex:1}
+.primary,.red{border-color:transparent;background:#316af4;color:#fff}
+.primary:hover{background:#477dff}
+.red{background:#d94644}.red:hover{background:#eb5251}
+#bind input{margin-top:8px}
+.title{justify-content:space-between;font-size:11px;color:var(--muted);margin:13px 0 7px}
+.title button,.link{padding:3px 0;color:var(--link);background:transparent;text-align:left}
+.link{font-size:11px;display:block;width:100%;margin-top:10px}
+.job{background:var(--tile);border-radius:7px;padding:8px 9px 8px 11px;margin-top:6px}
+.job b{font-weight:500}
+.job .primary{padding:5px 10px}
+.job button:first-child:hover{color:var(--link)}
+progress{display:block;width:100%;height:6px;accent-color:#4f80ff}
+#preview{background:var(--tile);border-radius:6px}
+#preview img{display:block;width:100%;max-height:245px;object-fit:contain}
+#preview .title{padding:4px 9px;margin:0}
+#coords .line{margin-top:4px}
+</style>
+<main>
+<header>
+<button id="toggle" aria-expanded="true"><svg width="23" height="23" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g" x2="0.35" y2="1"><stop stop-color="#30455c"/><stop offset="1" stop-color="#131c2d"/></linearGradient></defs><rect x="7" y="7" width="106" height="106" rx="25" fill="url(#g)"/><g fill="none" stroke-linecap="round" stroke-width="9.5"><path d="M57 33H44a16.5 16.5 0 0 0 0 33h24" stroke="#6ce4c0"/><path d="M63 87h13a16.5 16.5 0 1 0 0-33H52" stroke="#fff"/></g></svg><strong>Figma Link</strong><small>3.1.0</small><span id="status" role="status">启动中</span><span id="badge" hidden></span></button>
+<button id="min" title="收起插件" aria-label="收起插件" hidden><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12"/></svg></button>
+<button id="close" title="关闭插件" aria-label="关闭插件"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 3l10 10M3 13 13 3"/></svg></button>
+</header>
+<section>
+<div id="default">
+<div class="context">
+<svg width="17" height="17" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" fill="none"><path id="symbol" d="M4 1v16M14 1v16M1 4h16M1 14h16"/></svg>
+<div><strong id="file">当前文件</strong><small id="page"></small></div></div>
+<p id="msg"></p>
+<div id="bind" hidden>
+<select id="choice" aria-label="选择当前文件或分支"></select>
+<input id="link" aria-label="当前文件链接" type="url" autocomplete="off" placeholder="或粘贴当前文件的 Figma 链接">
+</div>
+<div id="jobs" hidden></div>
+<div id="import" hidden>
+<div class="title"><button id="back">‹ 返回</button><span id="version"></span></div>
+<b id="task"></b><p id="frames"></p>
+<div id="preview" hidden><img alt="设计稿预览"><div class="title"><button id="prev">上一张</button><span id="pageNum"></span><button id="next">下一张</button></div></div>
+<div id="placement" hidden>
+<p id="fixed" hidden></p>
+<div id="picker">
+<label for="pages">目标页面</label><select id="pages"></select>
+<div id="region"><label for="regions">目标分区</label><select id="regions"></select></div>
+<div id="new" hidden><label for="section">新建分区名称</label><input id="section" maxlength="60"></div>
+</div>
+<label for="method">放置方式</label>
+<select id="method"><option value="auto">自动寻找空位</option><option value="right">指定画板右侧</option><option value="point">指定坐标</option></select>
+<div id="reference" hidden><label for="near">参考画板</label><select id="near"></select></div>
+<div id="coords" hidden><label>起始坐标</label><div class="line">X<input id="x" aria-label="X 坐标" type="number"> Y<input id="y" aria-label="Y 坐标" type="number"></div></div>
+</div>
+</div>
+</div>
+<div id="confirm" hidden><strong id="confirmTitle"></strong><p id="confirmMessage"></p></div>
+<p id="alert" role="alert"></p>
+<div class="line"><button id="alt" hidden></button><button class="primary" id="main">重试</button></div>
+</section>
+</main>
+<script>
+'use strict'
+const secret='__LOCAL_LINK_SECRET__',$=s=>document.querySelector(s)
+const channel=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>('0'+v.toString(16)).slice(-2)).join('')
+const send=m=>parent.postMessage({pluginMessage:Object.assign({},m,{channel})},'*')
+const makeSession=()=> 'fl3-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)
+let sid=makeSession(),doc,key='',job=null,stopping='',result=null,mode='',pending=null,timer,inFlight=false,offline=0,starting,attempts=0
+let compact=false,pinned=false,hold=false,hoverDelay,closing=false,confirm='',action='',alertText='',status='',message=''
+let files=[],current=null,suggested='',matched=null,choosing=false,ambiguous=false,choiceHash='',tasks=[],jobsHash='',selected=null
+let generation=0,mediaIndex=0,loading=false,submitting=false,metadata=true
+const alive=()=>mode==='live'
+const title=f=>(f.parent?(f.parentName||'分支')+' / ':'')+f.name
+const original=f=>f.originalName||f.name
+const linkFor=f=>'https://www.figma.com/design/'+(f.parent?f.parent+'/branch/':'')+f.key
+function warn(t=''){alertText=t;$('#alert').textContent=t}
+function button(label,fn,cls=''){
+ const b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;return b
+}
+function size(){
+ send({type:'size',small:compact,badge:!$('#badge').hidden,height:$('main').offsetHeight})
+}
+function fold(s,lock=false){
+ clearTimeout(hoverDelay)
+ compact=s;pinned=lock
+ $('main').classList.toggle('mini',s)
+ $('#toggle').setAttribute('aria-expanded',String(!s))
+ $('#toggle').title=s?'悬停展开，点击固定':lock?'点击收起':'点击固定'
+ size()
+}
+function collapse(){
+ if(!alive()||confirm||submitting)return
+ resetView();hold=true;fold(true);render()
+}
+$('main').addEventListener('pointerenter',e=>{
+ clearTimeout(hoverDelay)
+ if(e.pointerType==='touch'||!alive()||!compact||hold)return
+ hoverDelay=setTimeout(()=>{if(alive()&&compact&&!hold)fold(false)},115)
+})
+function leaveWindow(){
+ hold=false;clearTimeout(hoverDelay)
+ if(alive()&&!pinned&&!confirm&&!action)hoverDelay=setTimeout(()=>fold(true),210)
+}
+$('main').addEventListener('pointerleave',leaveWindow)
+window.addEventListener('blur',leaveWindow)
+$('#toggle').onclick=()=>{
+ if(!alive()||confirm||submitting)return
+ if(pinned)collapse();else fold(false,true)
+}
+$('#min').onclick=collapse
+function resetView(){
+ action='';generation++;selected=null;loading=false;jobsHash='';warn()
+ $('#preview img').removeAttribute('src')
+}
+function context(f){
+ const name=f?title(f):doc?.file||'当前文件'
+ $('#file').textContent=name;$('#file').title=name
+ $('#symbol').setAttribute('d',f?.parent?'M4 5v8M4 11c9 0 10-1 10-6M2 3a2 2 0 1 0 4 0a2 2 0 1 0-4 0M2 15a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 3a2 2 0 1 0 4 0a2 2 0 1 0-4 0':'M4 1v16M14 1v16M1 4h16M1 14h16')
+ $('#page').textContent=(f&&(f.alias||original(f)!==doc?.file)?doc.file+' · ':'')+(doc?.page||'')
+}
+function buttons(alt,main,danger=false){
+ $('#alt').hidden=!alt;$('#alt').textContent=alt
+ $('#main').disabled=submitting||loading&&action==='import'
+ $('#main').className=danger?'red':'primary'
+ $('#main').textContent=main
+}
+function render(){
+ const count=tasks.filter(t=>t.target===key&&t.state==='pending').length
+ $('#badge').hidden=!alive()||!count;$('#badge').textContent=count>99?'99+':count
+ $('#status').textContent=status;$('#status').className=alive()?'ok':''
+ $('#min').hidden=!alive()||!!confirm
+ $('#close').hidden=!!confirm
+ $('#default').hidden=!!confirm;$('#confirm').hidden=!confirm
+ $('#alert').textContent=confirm?'':alertText
+ if(confirm){
+  const off=confirm==='leave'
+  $('#confirmTitle').textContent=off?'断开文件连接？':'关闭 Figma Link？'
+  $('#confirmMessage').textContent=(job?'当前操作可能中断，请核对已写入的画板。':'')+(off?'将停止访问「'+$('#file').textContent+'」并清除设计缓存。之后需在 Mac 手动重连。':'保留文件记录，暂停实时访问。重新运行插件并确认当前文件后恢复。')
+  buttons('取消',off?'确认断开':'确认关闭',true)
+  return
+ }
+ const matching=mode==='bind',pick=matching&&(choosing||!matched||ambiguous),detail=alive()&&!!selected
+ context(alive()?current:matching&&!pick?matched:null)
+ $('#bind').hidden=!pick;$('#choice').hidden=ambiguous
+ $('#link').placeholder=ambiguous?'粘贴当前文件的 Figma 链接':'或粘贴当前文件的 Figma 链接'
+ $('#jobs').hidden=!alive()||detail;$('#import').hidden=!detail
+ $('#placement').hidden=action!=='import'
+ $('#msg').textContent=matching?(ambiguous?'存在重名文件，请粘贴当前文件链接确认。':pick?'核对当前文件或分支，再确认连接。':'已识别当前文件。确认后可按指令读写。'):message
+ if(matching)buttons(!pick?'选择其他文件':matched&&!ambiguous?'返回':'管理文件','确认连接')
+ else if(detail)buttons('取消',action==='preview'?'选择导入位置':submitting?'正在提交…':'确认导入')
+ else if(alive()){renderJobs();buttons('断开连接','打开管理中心 ↗')}
+ else buttons(mode==='off'?'管理文件':'',({off:'重新选择文件',startup:'重新读取文件',reading:'重新读取文件',error:'重试'})[mode]||'重新检测')
+}
+function show(v,t,d=''){
+ const changed=v!==mode;mode=v;status=t;message=d
+ if(changed){
+  if(v!=='live'||!key)resetView()
+  if(v==='off'){confirm='';tasks=[];current=null}
+  if(v==='live'&&!confirm&&!action)fold(true)
+  else if(v!=='live')fold(false)
+ }
+ render()
+}
+function choices(r){
+ files=(r.files||[]).filter(f=>!f.off)
+ const hash=JSON.stringify([doc.file,r.suggested,files.map(f=>[f.key,f.name,f.alias,f.originalName,f.parent,f.parentName])])
+ if(hash===choiceHash)return
+ choiceHash=hash
+ const choice=$('#choice'),saved=choice.value
+ const matches=files.filter(f=>original(f)===doc.file)
+ ambiguous=matches.length>1
+ matched=matches.length===1?matches[0]:null
+ const suggestedFile=files.find(f=>f.key===r.suggested)
+ suggested=suggestedFile&&!matched&&!ambiguous?suggestedFile.key:''
+ choice.replaceChildren(new Option('选择当前文件或分支',''))
+ const counts=new Map()
+ for(const f of files)counts.set(original(f),(counts.get(original(f))||0)+1)
+ for(const f of files){
+  const dup=counts.get(original(f))>1
+  const label=title(f)+(f.alias?' · '+original(f):'')+(dup?'（重名，请粘贴链接）':'')
+  const option=new Option(label,linkFor(f));option.disabled=dup;choice.add(option)
+ }
+ if(!ambiguous&&!$('#link').value)choice.value=choosing?saved:matched?linkFor(matched):suggested?linkFor(suggestedFile):saved
+ if(!choice.value)choice.selectedIndex=0
+}
+$('#choice').onchange=()=>{$('#link').value='';choosing=true;warn()}
+$('#link').oninput=()=>{$('#choice').value='';warn()}
+function renderJobs(){
+ const list=$('#jobs'),pool=tasks.filter(t=>!t.target&&t.state==='pending'),local=tasks.filter(t=>t.target===key)
+ const queued=local.filter(t=>t.state==='pending'),running=local.find(t=>t.state==='running')
+ const hash=JSON.stringify([tasks,action])
+ if(jobsHash===hash)return
+ jobsHash=hash;list.replaceChildren()
+ function row(tag,cls,text=''){
+  const el=document.createElement(tag);el.className=cls;el.textContent=text;list.append(el);return el
+ }
+ function item(t){
+  const li=row('div','job'),label=button('',()=>openTask(t,true))
+  const name=document.createElement('b'),sub=document.createElement('small')
+  name.textContent=t.name;sub.textContent=t.version+' · '+t.frames.length+' 张画板';label.title='预览 · '+t.name
+  label.append(name,sub)
+  li.append(label,button(t.target?'导入':'领取',()=>openTask(t,false),'primary'))
+ }
+ if(action==='claim'){
+  row('div','title').append(button('‹ 领取到当前文件',()=>{resetView();render()}))
+  pool.forEach(item)
+  if(!pool.length)row('p','','暂无可领取的设计稿。')
+  return
+ }
+ if(running){
+  const value=Math.min(100,Math.max(0,Math.round(running.progress||0)))
+  const title=row('div','title',running.step||'正在导入'),n=document.createElement('span');n.textContent=value+'%';title.append(n)
+  const bar=row('progress','');bar.max=100;bar.value=value
+ }
+ if(queued.length){row('div','title','待导入设计稿 · '+queued.length);queued.forEach(item)}
+ if(pool.length)list.append(button('↓  领取未指定目标的设计稿 ('+pool.length+')  ›',()=>{action='claim';fold(false,true);render()},'link'))
+ const last=local.find(t=>t.state==='error'||t.state==='done')
+ if(last&&(!queued.length||last.state==='error')){
+  const note=row('p','',(last.state==='error'?'导入异常 · ':'已导入 · ')+last.name+' '+last.version)
+  if(last.error)note.append(document.createTextNode(' · '+last.error+'。请在管理中心查看。'))
+ }
+}
+function openTask(t,preview){
+ if(t.target&&t.target!==key)return warn('请在指定的目标文件中导入。')
+ resetView();selected=t;fold(false,true)
+ $('#version').textContent=t.version;$('#task').textContent=t.name
+ $('#frames').textContent=t.frames.length+' 张画板 · '+t.frames.join('、')
+ $('#preview').hidden=true
+ if(!preview){placement();return}
+ action='preview';render()
+ if(t.previews&&!t.previewGone)media(0)
+ else warn('暂无预览图，请核对画板名称。')
+}
+async function media(index){
+ const seq=++generation
+ const t=selected
+ mediaIndex=index
+ $('#pageNum').textContent='加载中…';$('#preview img').removeAttribute('src')
+ $('#preview').hidden=false
+ $('#prev').disabled=index===0;$('#next').disabled=index+1>=t.previews
+ try{
+  const r=await post('media',{key,id:t.id,kind:'preview',index})
+  if(seq!==generation)return
+  if(!/^data:image\/(?:png|jpeg);base64,/.test(r.src))throw Error('预览图不可用')
+  $('#preview img').src=r.src;$('#pageNum').textContent=(index+1)+' / '+t.previews;warn()
+ }catch(e){if(seq===generation){$('#preview').hidden=true;warn(e.message)}}
+}
+$('#prev').onclick=()=>media(mediaIndex-1)
+$('#next').onclick=()=>media(mediaIndex+1)
+function placement(){
+ action='import';generation++;warn()
+ const t=selected
+ $('#preview').hidden=true
+ $('#fixed').hidden=!t.node;$('#picker').hidden=!!t.node
+ $('#fixed').textContent='已指定目标 · '+[t.page,t.section,t.node].filter(Boolean).join(' / ')
+ $('#section').value=(t.section||t.name).slice(0,60)
+ $('#method').value=t.placement||'auto'
+ $('#method').querySelector('[value="right"]').disabled=!!t.node&&t.placement!=='right'
+ $('#method').disabled=!!t.node&&!!t.placement
+ $('#x').value=t.x??0;$('#y').value=t.y??0
+ $('#pages').replaceChildren();$('#regions').replaceChildren();$('#near').replaceChildren()
+ updateMethod()
+ if(t.node)render();else targets('')
+}
+function options(el,rows){
+ const counts=new Map()
+ for(const r of rows)counts.set(r.name,(counts.get(r.name)||0)+1)
+ for(const r of rows){
+  const dup=counts.get(r.name)>1
+  el.add(new Option(r.name+(dup?' · '+r.id:''),r.id))
+ }
+}
+async function targets(page){
+ const seq=++generation
+ loading=true;warn('正在读取目标页面…');render()
+ $('#regions').replaceChildren();$('#near').replaceChildren()
+ try{
+  const r=await post('targets',{key,page})
+  if(seq!==generation)return
+  const pages=r.pages||[],pick=$('#pages')
+  if(!page){
+   pick.replaceChildren();options(pick,pages)
+   const fixed=selected.target&&selected.page
+   const matches=fixed?pages.filter(p=>p.name===fixed):[]
+   pick.disabled=!!fixed
+   if(fixed&&matches.length!==1){pick.value='';throw Error('指定页面缺失或重名，请在管理中心核对。')}
+   pick.value=fixed?matches[0].id:r.current
+   if(!pick.value)pick.selectedIndex=0
+   if(pick.value&&pick.value!==r.current)return targets(pick.value)
+  }
+  const target=pages.find(p=>p.id===pick.value)
+  if(!target)throw Error('无法读取目标页面，请重试。')
+  const regions=$('#regions')
+  regions.add(new Option('页面右侧空白处',''))
+  regions.add(new Option('新建分区','new'))
+  options(regions,target.sections||[])
+  options($('#near'),target.frames||[])
+  regions.disabled=!!selected.section
+  if(selected.section){regions.value='new';$('#section').readOnly=true}
+  else $('#section').readOnly=false
+  updateMethod();warn()
+ }catch(e){if(seq===generation)warn(e.message)}
+ finally{if(seq===generation){loading=false;render()}}
+}
+function updateMethod(){
+ const m=$('#method').value
+ $('#region').hidden=m==='right'
+ $('#new').hidden=m==='right'||$('#regions').value!=='new'
+ $('#reference').hidden=m!=='right'||!!selected?.node
+ $('#coords').hidden=m!=='point'
+ if($('#regions').options.length)$('#regions').options[0].textContent=m==='point'?'页面内':'页面右侧空白处'
+}
+$('#pages').onchange=e=>targets(e.target.value)
+$('#method').onchange=$('#regions').onchange=updateMethod
+async function submit(){
+ const t=selected,m=$('#method').value
+ if(!t||!alive()||loading||submitting)return
+ if(!tasks.some(row=>row.id===t.id&&row.state==='pending'&&row.target===t.target))return warn('此任务已变更，请返回列表核对。')
+ if(!t.node&&(!$('#pages').value||!$('#regions').options.length))return warn('请先核对有效的目标页面。')
+ const body={key,target:key,id:t.id,action:'start',placement:m,node:t.node}
+ if(!t.node){
+  const region=$('#regions').value
+  body.page=$('#pages').selectedOptions[0].textContent
+  body.node=m==='right'?$('#near').value:region&&region!=='new'?region:$('#pages').value
+  if(!body.node)return warn('请选择参考画板。')
+  if(region==='new'&&m!=='right'){
+   body.section=$('#section').value.trim()
+   if(!body.section)return warn('请输入分区名称。')
+  }
+ }
+ if(m==='point'){
+  body.x=$('#x').valueAsNumber;body.y=$('#y').valueAsNumber
+  if(!Number.isFinite(body.x)||!Number.isFinite(body.y))return warn('请输入有效的 X 和 Y 坐标。')
+ }
+ const seq=++generation
+ submitting=true;warn();render()
+ try{
+  await post('design',body)
+  if(seq===generation){resetView();tasks=tasks.filter(row=>row.id!==t.id);next(0)}
+ }catch(e){if(seq===generation)warn(e.message)}
+ finally{submitting=false;render()}
+}
+function ask(what){
+ if(submitting||closing)return
+ confirm=what;fold(false,true);render()
+}
+$('#close').onclick=()=>ask('close')
+function cancel(){
+ if(submitting)return
+ if(confirm)confirm=''
+ else resetView()
+ render()
+}
+$('#back').onclick=cancel
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(confirm||action)){e.preventDefault();cancel()}})
+$('#alt').onclick=()=>{
+ if(confirm||selected){cancel();return}
+ if(alive()){ask('leave');return}
+ if(mode==='bind'&&matched&&!ambiguous){
+  choosing=!choosing;$('#choice').value=linkFor(matched);$('#link').value='';warn();render();return
+ }
+ if(mode==='off'){post('poll',{manage:true,key}).catch(e=>warn(e.message));return}
+ pending={manage:true};next(0)
+}
+async function closeWindow(){
+ closing=true;clearTimeout(timer);clearTimeout(starting)
+ send({type:'stop'})
+ try{
+  if(key)await post('poll',{key,close:true,busy:true},1200)
+ }catch(e){/* Heartbeat expiry will pause the session if the Mac is offline. */}
+ finally{send({type:'close',confirmed:true})}
+}
+$('#main').onclick=()=>{
+ if(confirm==='close'){closeWindow();return}
+ if(confirm==='leave'){confirm='';send({type:'stop'});pending={leave:true};next(0);return}
+ if(!doc){beginHandshake();return}
+ if(mode==='bind'){
+  const pasted=$('#link').value.trim(),choice=$('#choice').value
+  const link=pasted||(!ambiguous&&choice)
+  if(!link){warn('请先选择文件或粘贴当前文件链接。');return}
+  if(!pasted&&$('#choice').selectedOptions[0]?.disabled){warn('请粘贴当前文件链接。');return}
+  pending={bind:true,link,selection:!pasted};warn()
+ }else if(alive()){
+  if(selected){if(action==='preview')placement();else submit();return}
+  pending={manage:true}
+ }else if(mode==='off'){
+  choiceHash='';choosing=false;$('#link').value='';$('#choice').value='';pending=null;sid=makeSession();metadata=true
+  show('reading','连接本机','正在读取 Mac 文件列表…')
+ }
+ next(0)
+}
+async function post(path,m,timeout=path==='targets'?30000:6500){
+ const ctl=new AbortController(),cancel=setTimeout(()=>ctl.abort(),timeout)
+ try{
+  const r=await fetch('http://localhost:17453/'+path,{method:'POST',headers:{Authorization:'Bearer '+secret,'Content-Type':'application/json'},body:JSON.stringify(Object.assign({session:sid},m)),signal:ctl.signal})
+  const data=await r.json()
+  if(r.status===403||r.status===401)throw Error(data.error||'插件与 Mac 助手不匹配。请从连接管理定位本机插件并重新导入。')
+  if(!r.ok&&!(path==='result'&&r.status===409))throw Error(data.error||'请检查插件版本与 Mac 助手')
+  return data
+ }catch(e){
+  throw Error(/fetch|network|abort/i.test(e.message)?'请启动 Mac 版 Figma Link，正在自动重试。':e.message)
+ }finally{clearTimeout(cancel)}
+}
+function next(ms){if(closing)return;clearTimeout(timer);timer=setTimeout(poll,ms)}
+async function poll(){
+ if(!doc||inFlight||closing)return
+ inFlight=true
+ const cmd=pending;pending=null
+ try{
+  if(result){
+   if(stopping!==result.id)await post('result',result)
+   result=job=null;stopping=''
+  }
+  const snapshot=doc
+  const body={file:doc.file,page:doc.page,pageId:doc.id,design31:doc.design31,key,busy:!!job,jobId:job?.id}
+  if(metadata&&(key||cmd?.bind)){
+   body.pages=doc.pages;body.sections=doc.sections
+   if(JSON.stringify(body).length>13500){delete body.pages;delete body.sections}
+  }
+  const r=await post(cmd?.leave?'leave':'poll',Object.assign(body,cmd||{}))
+  if(closing)return
+  offline=0
+  if(r.off){send({type:'stop'});key='';job=result=null;stopping='';show('off','已断开','文件记录已保留。请先在 Mac 手动重连。');return}
+  if(r.bind){
+   if(key){send({type:'stop'});key='';tasks=[];current=null;metadata=true}
+   choices(r);show('bind','待关联')
+  }else{
+   key=r.key;current=r.file;tasks=(r.designs||[]).filter(t=>!t.target||t.target===key)
+   if(doc===snapshot)metadata=false
+   // A stopped engine must stay unbound until its async job returns.
+   // Rebinding the same session early would invalidate the cancellation guard.
+   if(job&&r.cancelJob===job.id&&stopping!==job.id){
+    stopping=job.id;send({type:'stop'})
+   }
+   if(!job&&!pending?.leave){
+    send({type:'bound',session:sid})
+    if(r.job){job=r.job;send({type:'job',session:sid,job})}
+   }
+   show('live',r.remote&&r.mcp?'已连接':'本机已连接',r.remote?(r.mcp?'':'等待 Codex 上线。'):'开发机离线，仍可导入本机设计稿。')
+  }
+ }catch(e){
+  offline++
+  if(cmd?.leave)pending=cmd
+  if(cmd?.bind&&mode==='bind'){warn(e.message)}
+  else show('error','连接异常',e.message)
+ }finally{inFlight=false;if(mode!=='off'||pending)next(pending?250:Math.min(5000,800+offline*900))}
+}
+function requestFile(){
+ if(doc||closing)return
+ attempts++;send({type:'ready'})
+ if(attempts===6)show('startup','等待 Figma 回应','尚未收到插件主程序回复。请点「重新读取文件」，仍无回应时关闭此窗口再运行插件。')
+ starting=setTimeout(requestFile,attempts<6?850:3500)
+}
+function beginHandshake(){
+ clearTimeout(starting);attempts=0
+ show('reading','读取中','正在从 Figma 读取文件名…')
+ requestFile()
+}
+window.addEventListener('message',e=>{
+ const m=e.data&&e.data.pluginMessage
+ if(!m||m.channel!==channel||closing)return
+ if(m.type==='metaError'&&!doc){
+  show('startup','文件信息不可用','已收到 Figma 回复，但暂时无法获取文件名。请等待画布加载后重新读取。')
+  return
+ }
+ if(m.type==='meta'&&typeof m.file==='string'&&m.file&&typeof m.page==='string'){
+  clearTimeout(starting);doc=m;metadata=true
+  if(mode==='off')return
+  if(!key)show('reading','连接本机','已读取文件，正在连接 Mac 助手…')
+  next(0)
+ }
+ if(m.type==='result'&&job&&job.id===m.id&&m.session===sid&&typeof m.ok==='boolean'){
+  result={id:m.id,ok:m.ok,data:m.data,error:m.error};next(0)
+ }
+})
+new ResizeObserver(size).observe($('main'))
+setInterval(()=>send({type:'dock'}),1500)
+beginHandshake()
+</script>
+</html>

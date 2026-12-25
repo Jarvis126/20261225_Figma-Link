@@ -1,0 +1,19 @@
+{
+  "name": "Figma Link 3.1.0",
+  "id": "1692308567015280701",
+  "api": "1.0.0",
+  "editorType": [
+    "figma"
+  ],
+  "main": "code.js",
+  "ui": "ui.html",
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ],
+    "devAllowedDomains": [
+      "http://localhost:17453"
+    ]
+  }
+}

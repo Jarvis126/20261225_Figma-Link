@@ -1,0 +1,43 @@
+.filetable .frow{grid-template-columns:minmax(0,1fr) minmax(106px,16%) minmax(88px,13%) 168px;gap:8px;padding:0 5px}
+.filetable .filerow{height:52px}
+.filetable .tablehead>div:last-child{padding-left:10px}
+.filetable .asc svg{transform:rotate(180deg)}
+.filerow .fname{gap:7px;position:relative}
+.file-icon{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;color:hsl(var(--h),73%,45%)}
+.dark .file-icon{color:hsl(var(--h),78%,69%)}
+.branch-icon{background:hsla(var(--h),77%,62%,.14);border-radius:6px}
+.fold{width:18px;flex:none;color:var(--sub)}
+.filetable .child .fname{padding-left:28px}
+.child .fname:before{content:"";position:absolute;left:33px;bottom:50%;border-left:1px solid var(--outline);border-bottom:1px solid var(--outline);border-bottom-left-radius:5px;height:52px;width:14px;pointer-events:none}
+.child:not(.last) .fname:after{content:"";position:absolute;left:33px;top:calc(50% - 6px);height:32px;border-left:1px solid var(--outline);pointer-events:none}
+.filetable .child .fname:before{height:26px}
+.file-cards .child .fname:before,.file-cards .child .fname:after{display:none}
+.filerow .filename{min-width:0;display:block;font-size:13.5px}
+.filename span,.filename small,.pageHeading h1,.tools .context{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filename small{font-size:11px;font-weight:400}
+.branch-count{white-space:nowrap;font-size:11px;color:var(--sub);background:var(--soft);padding:1px 6px;border-radius:6px}
+.file-buttons,.file-filter,.file-banner{display:flex;align-items:center;gap:5px}
+.file-buttons{justify-content:space-between}
+.file-action{font-size:12px;font-weight:550;color:var(--blue);border-radius:7px;padding:6px 7px;gap:5px;background:var(--tint)}
+.file-action.live{background:none}
+.file-action:hover{background:var(--selected)}
+.file-action svg{height:14px;width:14px}
+.file-filter{position:relative;color:var(--sub)}
+.file-filter svg{position:absolute;pointer-events:none;left:9px}
+.file-filter svg:last-child{left:auto;right:7px}
+.file-filter #filter{padding:5px 24px 5px 29px;border:1px solid var(--outline);appearance:none;-webkit-appearance:none}
+.file-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(216px,100%),1fr));gap:13px;padding:4px 1px 12px}
+.file-cards .frow{display:flex;position:relative;align-items:start;flex-direction:column;padding:13px;border:1px solid var(--border);border-radius:12px;height:auto;gap:10px}
+.file-cards .fname{width:100%;height:44px}.file-cards .fold,.file-cards .timecol{display:none}.file-cards .file-buttons{width:100%}.file-cards .notfav,.file-cards .fav{margin-left:auto}
+.file-menu{position:fixed;z-index:28;box-shadow:var(--shade);border-radius:12px;width:170px;padding:6px;background:var(--bg);max-height:calc(100vh - 10px);overflow:auto}
+.file-menu button{display:flex;justify-content:flex-start;gap:10px;width:100%;font-size:13px;padding:7px 10px}
+.file-menu hr{border:none;border-top:1px solid var(--border);margin:4px 0}
+.file-banner{gap:9px;margin:20px 0}.file-banner strong{flex:1}
+.facts{font-size:13px;margin:16px 0 0}.facts>div{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)}
+.facts dt{color:var(--sub);flex:0 0 80px}.facts dd{margin:0;flex:1;display:flex;align-items:start;justify-content:space-between;gap:7px;overflow-wrap:anywhere}
+.facts .linkbtn{padding:0}.dialog .linkbtn.red:hover{color:var(--red)}
+.setting.version svg{display:block}.setting.version strong{font-size:17px}.about{text-align:center}.about svg{margin:14px auto}
+.filebody .empty{min-height:250px}.fileFoot button{gap:2px}
+@media(max-width:980px){.filetable .frow{grid-template-columns:minmax(0,1fr) 102px 168px}.filetable .timecol{display:none}.filetable .branch-count{display:none}}
+@media(max-width:560px){.filetable .frow{grid-template-columns:minmax(0,1fr) 87px 130px;gap:3px;padding-inline:2px}.file-action svg{display:none}.file-action{padding:5px}.filetable .child .fname{padding-left:15px}.child .fname:before,.child:not(.last) .fname:after{left:22px}.child .fname:before{width:9px}.filerow .fname{gap:4px}.fold{width:13px}.fileFoot{font-size:11px}}
+@media(max-width:445px){.filetable .filerow{grid-template-columns:minmax(0,1fr) 125px;height:66px;grid-template-rows:1fr 24px}.filetable .tablehead{display:none}.filetable .tag{grid-row:2;margin:0 0 3px 19px;font-size:10px;padding:1px 6px}.filetable .file-buttons{grid-column:2;grid-row:1/3}.child .fname:before,.child:not(.last) .fname:after,.fileFoot button{display:none}}

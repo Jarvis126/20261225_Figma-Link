@@ -1,0 +1,1142 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Figma Link 3.1.0</title><style>:root{--bg:white;--ink:#1d2434;--sub:#6c7586;--weak:#8790a1;--border:#e8ebf1;--outline:#dce0e7;--soft:#f6f7fa;--side:rgba(246,248,254,.91);--blue:#2861ee;--selected:#e2ebff;--tint:#eff4ff;--hover:#f5f7fa;--green:#11805b;--mint:#e9f8f1;--orange:#a76305;--peach:#fff4de;--red:#ce4949;--fade:rgba(65,83,123,.068);--shade:0 20px 60px #1c265034,0 5px 16px #1c26501a,0 0 0 1px #17233d22;--pad:clamp(18px,2.6vw,38px)}
+.dark{color-scheme:dark;--bg:#212228;--ink:#f0f1f6;--sub:#adb2bf;--weak:#8e949e;--border:#34353c;--outline:#454752;--soft:#2b2c32;--side:#1b1c23ef;--blue:#88adff;--selected:#263e68;--tint:#283550;--hover:#2b2e35;--mint:#14382f;--green:#62d9b4;--peach:#362a20;--orange:#f7b451;--red:#ff908c;--fade:#ffffff10}
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;font:14px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;transition:background-color .12s,color .12s}button:active{filter:brightness(.92)}button:hover{background-color:var(--fade)}:focus-visible{outline:2px solid #699aff;outline-offset:2px}
+svg{flex-shrink:0;display:block}h1,h2,h3,p{margin:0}h1{font-size:25px;letter-spacing:-.8px;font-weight:680}h2{font-size:18px}h3{font-size:15px}p{color:var(--sub);line-height:1.75}small,.sub{font-size:12px;color:var(--sub)}strong{font-weight:600}.push{margin-left:auto!important}.flex,.split,.actions,.pageHeading,.toolbar,.setting,.leading,.tHead,.ttl,.brand,.navlabel,.footstat,.fileFoot{display:flex;align-items:center;gap:10px}.split,.fileFoot{justify-content:space-between}.vline{height:17px;width:1px;background:#ffffff2c;margin:0 4px}.line{height:1px;background:var(--border);margin:6px}
+.window{width:100%;height:100%;position:relative;min-width:0;min-height:0;max-width:1270px;max-height:902px;align-self:center;overflow:hidden;box-shadow:var(--shade);border-radius:16px;pointer-events:all;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.main{display:flex}.sidebar{background:var(--side);border-right:1px solid var(--border);width:clamp(198px,17vw,248px);display:flex;flex-direction:column;flex-shrink:0;position:relative;z-index:8;overflow:auto}.page{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;background:var(--bg)}
+.ttl{height:52px;padding:0 20px;flex-shrink:0;color:var(--sub)}.redlight{background:#ff6058}.yellowlight{background:#ffbd44}.greenlight{background:#28c740}
+.tools{gap:4px;padding-inline:calc(var(--pad) - 10px);border-bottom:1px solid var(--border)}.tools .context{font-size:13px;font-weight:500;margin-left:8px;color:var(--sub)}
+.ib{height:30px;width:30px;flex-shrink:0}.muted{opacity:.34;cursor:default}.brand{font-weight:690;letter-spacing:-.7px;font-size:20px;padding:10px 23px 24px}.navmain,.nfoot{padding:0 13px}.navmain{flex:1}.navlink{width:100%;padding:0 13px;justify-content:flex-start;height:38px;gap:12px;margin-bottom:3px;font-weight:500}.navlink svg{color:var(--sub)}.navlink.sel,.navlink.sel svg{color:var(--blue);background:var(--selected);font-weight:600}.navlabel{margin:19px 4px 7px 13px;font-size:12px;color:var(--sub);font-weight:550}.square{width:10px;height:10px;background:var(--sq);border-radius:3px;margin:0 4px}.group{height:34px;font-size:13.5px}.nfoot{padding-top:19px}.numb{font-size:11px;border-radius:7px;background:var(--blue);color:var(--bg);padding:0 6px;margin-left:auto}
+.footstat{border-radius:0;width:calc(100% + 26px);margin:12px -13px 0;gap:10px;padding:15px 26px;border-top:1px solid var(--outline);color:var(--sub);font-size:12px;justify-content:start}.footstat svg{margin-left:auto}.drawerBg,.expand,.compact .sidebar{display:none}.compact .expand{display:flex}
+.green{--spot:#20bc85;--tone:var(--green);--fill:var(--mint)}.gray{--spot:#9aa2b0;--tone:var(--sub);--fill:var(--soft)}.amber{--spot:#f2a331;--tone:var(--orange);--fill:var(--peach)}.red{--spot:#e35a5a;--tone:var(--red);--fill:#e7363612;color:var(--red)}.blue{--spot:var(--blue);--tone:var(--blue);--fill:var(--tint)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:100%;background:var(--spot)}.dot.green{box-shadow:0 0 0 4px #23bf8b15}.tag{font-size:12px;display:inline-flex;gap:7px;align-items:center;color:var(--tone);background:var(--fill);border-radius:16px;width:max-content;padding:3px 10px;font-weight:500;white-space:nowrap}.tag .dot{width:6px;height:6px}
+.library,.scroll{padding:0 var(--pad)}.scroll{overflow:auto;padding-bottom:26px}.pageHeading{padding:24px 0 21px;gap:10px}.badge{font-size:13px;background:var(--fade);padding:1px 7px;color:var(--sub);border-radius:6px;font-weight:550}.primary,.secondary{border:1px solid var(--outline);font-size:13px;height:35px;border-radius:8px;padding:0 14px;font-weight:550;box-shadow:0 1px 2px #0b21400d}.primary{color:white;border-color:#2864ec;background:#3069f5;box-shadow:0 2px 4px #1658ed2b,inset 0 1px #ffffff26}.primary:hover{background:#1855e5}.linkbtn{color:var(--blue);padding:4px 1px;font-size:13px;font-weight:500}.linkbtn:hover{background:none;text-decoration:underline}
+.toolbar{padding-bottom:20px}.search{display:flex;align-items:center;gap:8px;width:min(45%,300px);height:34px;border-radius:8px;background:var(--soft);color:var(--sub);padding:0 9px;box-shadow:0 0 0 1px var(--border) inset}.search:focus-within{box-shadow:0 0 0 2px var(--blue) inset;background:var(--bg)}.search input{background:none;border:none;outline:0;flex:1;width:10px;color:var(--ink);font-size:13px}.search kbd{font:11px/17px inherit;font-size:11px;white-space:nowrap;color:var(--weak);border:1px solid var(--outline);border-radius:4px;padding:1px 4px}.search:focus-within kbd{display:none}.filter,.seg{font-size:13px;height:32px}.filter{color:var(--sub);padding:0 6px}.seg{display:flex;gap:1px;padding:3px;border-radius:8px;background:var(--soft);box-shadow:0 0 0 1px var(--border) inset}.seg button{color:var(--sub);border-radius:6px;width:33px;height:26px}.seg .active{background:var(--bg);color:var(--blue);box-shadow:0 1px 4px #0b17461f,0 0 0 1px #14183509}
+.filebody{flex:1;overflow:auto;min-height:0;padding:0 var(--pad)}.frow{display:grid;grid-template-columns:minmax(235px,2.8fr) 1fr 1.06fr 1fr 31px;align-items:center;gap:12px;border-bottom:1px solid var(--border);padding:0 9px}.filetable .frow:last-child{border:0}.tablehead{color:var(--sub);font-size:12px;height:34px;position:sticky;top:0;z-index:1;background:var(--bg)}.tablehead button{justify-self:start;gap:4px}.filerow{height:clamp(59px,calc(11.7vh - 37px),78px);cursor:pointer}.filerow:hover{background:var(--hover)}.fname,.fnameinfo{display:flex;align-items:center;gap:14px;min-width:0}.fnameinfo{gap:6px}.filename{font-weight:550;border-radius:4px;text-align:left;padding:3px 0}.filename:hover{color:var(--blue);background:none}.thumb,.smallthumb,.preview{border-radius:7px;overflow:hidden;flex-shrink:0;box-shadow:0 0 0 1px #192f4c0d;background:var(--soft);position:relative}.thumb{height:clamp(36px,4.75vh,46px);aspect-ratio:160/108}.thumb>svg,.preview>svg,.smallthumb>svg{width:100%;height:100%;position:absolute;inset:0}.fav,.notfav{width:24px;height:24px}.fav{color:#ffb434}.fav .ic{fill:currentColor}.notfav,.dots{color:var(--sub)}.notfav:not(:focus){opacity:0}.filerow:hover .notfav{opacity:1}.groupcol,.timecol{font-size:13px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tablehead .groupcol,.tablehead .timecol{font-size:12px}.fileFoot{border-top:1px solid var(--border);font-size:12px;color:var(--sub);padding:0 var(--pad);height:48px;flex-shrink:0}
+.covergrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(212px,100%),1fr));gap:20px;padding:4px 1px 18px}.covergrid .frow{display:flex;flex-direction:column;align-items:start;position:relative;border-radius:12px;border:1px solid var(--border);overflow:hidden;height:auto;padding:0 0 10px;gap:4px}.covergrid .thumb{width:100%;height:auto;aspect-ratio:160/104;border-radius:0}.covergrid .fname{display:block;width:100%}.covergrid .fnameinfo{margin:6px 10px 0}.covergrid .tag{font-size:11px;margin-left:11px}.covergrid .timecol,.covergrid .groupcol{display:none}.covergrid .dots{position:absolute;right:7px;bottom:6px}
+.empty{display:flex;align-items:center;flex-direction:column;justify-content:center;text-align:center;gap:12px;min-height:240px;height:85%}.empty p{max-width:300px}.tint,.setupico{background:var(--tint);color:var(--blue);border-radius:16px;padding:15px;margin-bottom:4px}.canvas>.empty{height:100%;background:var(--bg)}
+.tHead{padding:11px}.tHead strong{font-size:16px}.tHead small{display:flex;align-items:center;gap:7px}.smallthumb{width:34px;height:24px;border-radius:4px}
+.backdrop,.shade{position:fixed;inset:0;z-index:26}.pop{position:fixed;z-index:28;border-radius:12px;width:188px;padding:6px}.pop button:hover{color:var(--blue);background:var(--tint)}.pop .ic{color:var(--sub)}.pop.scenes{width:210px}.shade{z-index:30;display:grid;place-items:center;background:#11193350;backdrop-filter:blur(3px)}.dialog{width:438px;padding:24px}.dialog h2{font-weight:650}.dialog p{margin:14px 0;font-size:13px}.dialog h3{font-size:17px;word-break:break-word;margin-bottom:7px}.preview{aspect-ratio:2.4/1;width:100%;border-radius:10px;margin:18px 0 13px}.actions{justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+textarea,.fieldinput,select{background:var(--bg);border:1px solid var(--outline);border-radius:8px;padding:9px 10px;min-width:0;font-size:13px}select{min-width:115px;max-width:100%;padding:6px 8px}.field{display:flex;gap:12px;font-size:13px;align-items:center;margin-top:14px}.field select,.dialog>select{flex:1}.dialog>select,.fieldinput,textarea{width:100%}textarea{resize:vertical}.fieldinput{margin-top:15px}#error{color:var(--red);font-size:13px}#error:not(:empty){margin-top:12px}.infobox,.note,.result{background:var(--soft);padding:13px 16px;border-radius:9px;font-size:13px;margin-top:16px;color:var(--sub);line-height:1.7}.note{background:var(--peach);color:var(--orange)}.note button{display:block}.danger{color:var(--red);background:#ee626115}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#141b30;color:white;border-radius:10px;padding:11px 18px;box-shadow:var(--shade);z-index:44;font-size:13px;max-width:86vw;width:max-content}#notice{position:fixed;z-index:24;right:14px;top:40px;padding:15px;display:flex;gap:13px;align-items:center;width:340px}#notice small{display:block;margin:3px 0}#notice .ib{align-self:flex-start}[hidden]{display:none!important}
+.setup{background:var(--bg);max-width:800px;max-height:610px;overflow:auto}.wizard{display:flex;align-items:center;flex-direction:column;min-height:100%;gap:28px;justify-content:space-between;padding:54px 30px 23px}.steps{display:flex;align-items:center;width:min(480px,100%);gap:12px;color:var(--weak);font-size:13px}.steps>div{display:flex;gap:7px;align-items:center}.steps b,.stepslist i{display:grid;place-items:center;border-radius:50%;width:23px;height:23px;color:var(--sub);background:var(--soft);font-size:12px}.steps>i{flex:1;height:1px;background:var(--border)}.steps .now{color:var(--blue);font-weight:550}.now b{background:#346df7;color:white}.center{max-width:380px;display:flex;flex-direction:column;align-items:center;text-align:center}.center p{margin:10px auto 18px}.setupico{padding:0;background:none;margin-bottom:20px}.setupcard{border-radius:12px;padding:17px;text-align:left;background:var(--soft);width:100%}.wizardActions{display:flex;flex-direction:column;gap:8px;margin-top:23px}.wizardActions .primary{min-width:214px;height:40px}.checklist div{display:flex;gap:8px;align-items:center;margin-bottom:5px}.checklist svg{color:var(--green)}
+.settingsPage{max-width:860px;padding-bottom:18px}.settingsPage h3{font-weight:550;font-size:13px;margin:0 0 9px;color:var(--sub)}.box,.taskdetail{border:1px solid var(--border);border-radius:13px;padding:0 20px;margin-bottom:24px}.setting{padding:18px 0;border-bottom:1px solid var(--border)}.setting:last-child{border:0}.leading{gap:14px;text-align:left;min-width:0}.leading strong{font-weight:550}.leading small{display:block;margin-top:4px}.leading svg{color:var(--sub)}.switch{width:36px;height:21px;padding:2px;background:#adb5c4;border-radius:20px;justify-content:start;flex-shrink:0}.switch span{display:block;width:17px;height:17px;background:#fff;border-radius:100%;box-shadow:0 1px 3px #0002}.switch[aria-checked=true]{background:#326afa;justify-content:end}summary{cursor:pointer;padding:15px 0;font-weight:550}details + details{border-top:1px solid var(--border)}details p{margin-bottom:13px;font-size:13px}
+.twopane{display:grid;grid-template-columns:minmax(184px,29%) minmax(0,1fr);gap:23px}.tasklist{display:flex;flex-direction:column;gap:5px}.taskitem{display:flex;align-items:start;flex-direction:column;gap:6px;padding:15px;border-radius:11px}.taskitem.chosen{background:var(--tint)}.taskitem.chosen strong{color:var(--blue)}.taskitem .tag{padding:1px 0;background:none}.taskdetail{padding:22px;min-width:0}.taskdetail h2{font-size:16px}.pairtext{font-size:13px;color:var(--sub);margin:12px 0 16px;line-height:1.9;overflow-wrap:anywhere}.brief{color:var(--ink);border-radius:12px;background:var(--tint);padding:14px}.track{background:var(--border);margin:20px 0;height:5px;border-radius:5px;overflow:hidden}.track b{display:block;height:100%;background:#4475f4;border-radius:5px}.loading{animation:progress 1.3s ease-in-out forwards}@keyframes progress{0%{width:0}100%{width:100%}}.stepslist>div{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:var(--weak);font-size:13px}.stepslist i{width:18px;height:18px;background:none;border:1px solid var(--outline)}.stepslist .passed{color:var(--ink)}.passed i{background:var(--mint);border-color:transparent;color:var(--green)}.stepslist .curr{color:var(--blue);font-weight:600}.curr i{border:4px solid var(--selected);background:var(--blue)}.stepslist small{margin-left:auto}.result{color:var(--ink);font-weight:550}.result small{display:block;font-weight:400}.resultbtn{padding:4px 0;margin-right:16px;color:var(--blue);margin-top:7px}
+@media(max-height:820px){.filerow{height:58px}.thumb{height:36px}.brand{padding:3px 22px 16px}.navlabel{margin-top:12px}.navlink{height:33px;margin-bottom:1px}.nfoot{padding-top:10px}.footstat{padding-block:11px}.pageHeading{padding:17px 0}.toolbar{padding-bottom:14px}.ttl{height:45px}.fileFoot{height:40px}}
+@media(max-width:1100px){.frow{grid-template-columns:minmax(235px,2.6fr) 1fr 1fr 1fr 31px;gap:6px}.fname{gap:9px}.groupcol,.timecol{font-size:12px}.twopane{gap:13px}.taskdetail{padding:16px}}
+@media(max-width:955px){.groupcol{display:none}.frow{grid-template-columns:minmax(190px,2.6fr) 1fr 1fr 30px}}
+@media(max-width:799px){.expand{display:flex}.sidebar,.compact .sidebar{display:none;position:absolute;inset:0 auto 0 0;width:230px;background:var(--bg)}.drawer .sidebar{display:flex}.drawer .drawerBg{display:block;position:absolute;inset:0;z-index:7;background:#0d153364}.frow{grid-template-columns:minmax(170px,2.6fr) 1fr 1fr 30px}.tHead .ib{display:flex}.tools .context{display:none}}
+@media(max-width:620px){.timecol{display:none}.frow{grid-template-columns:minmax(0,1fr) 82px 24px;gap:3px;padding:0 3px}.tag{font-size:11px;padding:3px 7px;gap:4px}.pageHeading{padding-block:14px}.search{flex:1}.search kbd{display:none}.toolbar{gap:4px;padding-bottom:13px}.filter{font-size:12px;gap:3px}.filter svg:first-child{display:none}.title{font-size:20px}.navmain{padding:0 11px}.feedback{font-size:11px}.twopane{display:block}.tasklist{flex-direction:row;overflow:auto;padding-bottom:12px}.taskitem{padding:10px 12px}.taskitem small{display:none}.box{padding:0 11px}.setting{gap:3px}.leading{gap:6px}.leading svg{display:none}.dialog{padding:17px}.steps>div{flex-direction:column}.wizard{padding:46px 15px 18px}.setting .secondary{padding:0 8px}.pageHeading h1,h1{font-size:21px}.ib.dots{width:24px}.thumb{height:29px}.fnameinfo{gap:2px}.filerow{height:55px}.filename{font-size:13px}.filetable .notfav{display:none}.filetable .fav{width:16px}.primary,.secondary{font-size:12px;padding:0 10px}.filebody,.library,.scroll,.fileFoot{padding-inline:13px}.tag .dot{width:5px;height:5px}.tools{height:41px}.cv-root{border-radius:inherit}}
+@media(max-width:380px){.filetable .thumb{height:23px}.fname{gap:5px}.filebody,.library,.scroll{padding-inline:10px}.frow{grid-template-columns:minmax(0,1fr) 74px 24px}}
+.shade{z-index:30}.dialog .split{flex-wrap:wrap}.main{isolation:isolate}
+@media(max-height:870px) and (min-width:621px){.taskdetail{padding:16px 19px}.stepslist>div{margin-bottom:8px}.taskdetail .note{margin-top:7px;padding:8px 12px}.taskdetail .pairtext{margin-block:5px 10px}.taskdetail .track{margin:12px 0}.taskdetail .result{padding:9px 13px;margin-top:10px}.taskdetail .resultbtn{margin-top:2px}.taskdetail:has(.note) .stepslist{display:grid;grid-template-columns:1fr 1fr;column-gap:11px}.taskdetail:has(.note) .stepslist small{display:none}}
+body,#app{background:var(--bg);height:100vh;color:var(--ink)}
+.window,.window.setup{max-width:none;max-height:none;border-radius:0;box-shadow:none}
+.setup .center{width:min(380px,100%)}.sidebar{background:var(--side);padding-top:24px}
+.brand{padding-bottom:24px}
+.tools .context{margin:0}
+.thumb{display:grid;place-items:center;background:linear-gradient(120deg,hsl(var(--h),74%,93%),hsl(var(--h),75%,85%));color:hsl(var(--h),64%,42%);border-radius:8px}
+.covergrid .thumb svg{width:48px;height:48px}
+.empty{min-height:310px}
+.dialog{background:var(--bg);border-radius:16px;box-shadow:var(--shade);max-width:calc(100vw - 30px);max-height:calc(100vh - 38px);overflow:auto;overflow-wrap:anywhere}
+.dialog .buttons{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+button.red{color:var(--red)}
+#toast{bottom:22px;pointer-events:none}
+#down{position:fixed;top:8px;left:50%;transform:translateX(-50%);background:var(--peach);color:var(--orange);border-radius:10px;padding:10px 16px;z-index:90}
+.wizard{max-width:720px;margin:auto}.setupcard .split+.split{margin-top:11px}
+.note .actions{display:flex;align-items:center;gap:8px}.note .actions button{display:flex}
+.tasklist .taskitem small,.tasklist .taskitem strong{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.taskdetail{overflow-wrap:anywhere}.taskdetail .split{flex-wrap:wrap}.note+.twopane{margin-top:15px}
+.resultbtn{margin-right:12px}.tasklist{overflow:auto;max-height:calc(100vh - 172px)}
+@media(max-width:800px){.tasklist{max-height:none}.brand{padding-top:15px}}
+#filter{color:var(--sub);border-color:transparent}.navlabel{flex-shrink:0}.note{overflow-wrap:anywhere}
+
+#layer.suspended{display:none}
+.linkReminder{margin:0 0 12px;padding:10px 14px;border-radius:8px;background:var(--tint);color:var(--blue);font-size:13px}.dialog summary{cursor:pointer;font-weight:600}
+
+.filetable .frow{grid-template-columns:minmax(0,1fr) minmax(106px,16%) minmax(88px,13%) 168px;gap:8px;padding:0 5px}
+.filetable .filerow{height:52px}
+.filetable .tablehead>div:last-child{padding-left:10px}
+.filetable .asc svg{transform:rotate(180deg)}
+.filerow .fname{gap:7px;position:relative}
+.file-icon{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;color:hsl(var(--h),73%,45%)}
+.dark .file-icon{color:hsl(var(--h),78%,69%)}
+.branch-icon{background:hsla(var(--h),77%,62%,.14);border-radius:6px}
+.fold{width:18px;flex:none;color:var(--sub)}
+.filetable .child .fname{padding-left:28px}
+.child .fname:before{content:"";position:absolute;left:33px;bottom:50%;border-left:1px solid var(--outline);border-bottom:1px solid var(--outline);border-bottom-left-radius:5px;height:52px;width:14px;pointer-events:none}
+.child:not(.last) .fname:after{content:"";position:absolute;left:33px;top:calc(50% - 6px);height:32px;border-left:1px solid var(--outline);pointer-events:none}
+.filetable .child .fname:before{height:26px}
+.file-cards .child .fname:before,.file-cards .child .fname:after{display:none}
+.filerow .filename{min-width:0;display:block;font-size:13.5px}
+.filename span,.filename small,.pageHeading h1,.tools .context{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filename small{font-size:11px;font-weight:400}
+.branch-count{white-space:nowrap;font-size:11px;color:var(--sub);background:var(--soft);padding:1px 6px;border-radius:6px}
+.file-buttons,.file-filter,.file-banner{display:flex;align-items:center;gap:5px}
+.file-buttons{justify-content:space-between}
+.file-action{font-size:12px;font-weight:550;color:var(--blue);border-radius:7px;padding:6px 7px;gap:5px;background:var(--tint)}
+.file-action.live{background:none}
+.file-action:hover{background:var(--selected)}
+.file-action svg{height:14px;width:14px}
+.file-filter{position:relative;color:var(--sub)}
+.file-filter svg{position:absolute;pointer-events:none;left:9px}
+.file-filter svg:last-child{left:auto;right:7px}
+.file-filter #filter{padding:5px 24px 5px 29px;border:1px solid var(--outline);appearance:none;-webkit-appearance:none}
+.file-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(216px,100%),1fr));gap:13px;padding:4px 1px 12px}
+.file-cards .frow{display:flex;position:relative;align-items:start;flex-direction:column;padding:13px;border:1px solid var(--border);border-radius:12px;height:auto;gap:10px}
+.file-cards .fname{width:100%;height:44px}.file-cards .fold,.file-cards .timecol{display:none}.file-cards .file-buttons{width:100%}.file-cards .notfav,.file-cards .fav{margin-left:auto}
+.file-menu{position:fixed;z-index:28;box-shadow:var(--shade);border-radius:12px;width:170px;padding:6px;background:var(--bg);max-height:calc(100vh - 10px);overflow:auto}
+.file-menu button{display:flex;justify-content:flex-start;gap:10px;width:100%;font-size:13px;padding:7px 10px}
+.file-menu hr{border:none;border-top:1px solid var(--border);margin:4px 0}
+.file-banner{gap:9px;margin:20px 0}.file-banner strong{flex:1}
+.facts{font-size:13px;margin:16px 0 0}.facts>div{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)}
+.facts dt{color:var(--sub);flex:0 0 80px}.facts dd{margin:0;flex:1;display:flex;align-items:start;justify-content:space-between;gap:7px;overflow-wrap:anywhere}
+.facts .linkbtn{padding:0}.dialog .linkbtn.red:hover{color:var(--red)}
+.setting.version svg{display:block}.setting.version strong{font-size:17px}.about{text-align:center}.about svg{margin:14px auto}
+.filebody .empty{min-height:250px}.fileFoot button{gap:2px}
+@media(max-width:980px){.filetable .frow{grid-template-columns:minmax(0,1fr) 102px 168px}.filetable .timecol{display:none}.filetable .branch-count{display:none}}
+@media(max-width:560px){.filetable .frow{grid-template-columns:minmax(0,1fr) 87px 130px;gap:3px;padding-inline:2px}.file-action svg{display:none}.file-action{padding:5px}.filetable .child .fname{padding-left:15px}.child .fname:before,.child:not(.last) .fname:after{left:22px}.child .fname:before{width:9px}.filerow .fname{gap:4px}.fold{width:13px}.fileFoot{font-size:11px}}
+@media(max-width:445px){.filetable .filerow{grid-template-columns:minmax(0,1fr) 125px;height:66px;grid-template-rows:1fr 24px}.filetable .tablehead{display:none}.filetable .tag{grid-row:2;margin:0 0 3px 19px;font-size:10px;padding:1px 6px}.filetable .file-buttons{grid-column:2;grid-row:1/3}.child .fname:before,.child:not(.last) .fname:after,.fileFoot button{display:none}}
+
+.primary.destructive{background:#cc3b43;border-color:#b7333d;box-shadow:none}
+.primary.destructive:hover{background:#bc323b}
+button:disabled{opacity:.5;cursor:default}button[aria-busy=true]{cursor:progress}
+.task-center{flex:1;display:flex;flex-direction:column;min-height:0;padding-bottom:0}
+.task-center .pageHeading{padding-bottom:6px}
+.task-center .empty{min-height:200px;flex:1}
+.design-tabs{display:flex;gap:clamp(10px,2vw,25px);box-shadow:inset 0 -1px var(--border);overflow:auto;flex:none}
+.design-tabs button{height:39px;font-size:13px;font-weight:550;color:var(--sub);gap:5px;padding:0 2px;border-radius:0}
+.design-tabs button:last-child{margin-left:auto}
+.design-tabs .active{color:var(--blue);box-shadow:inset 0 -2px var(--blue)}
+.design-tabs small{padding:1px 6px;background:var(--soft);border-radius:20px;font-size:11px}
+.design-tabs .active small{background:var(--tint);color:var(--blue)}
+.design-records{padding-top:12px;overflow:auto}
+.design-panes{display:grid;grid-template-columns:clamp(185px,29%,260px) minmax(0,1fr);flex:1;min-height:0}
+.design-list,.design-detail{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.design-list{padding:14px 13px 14px 0;border-right:1px solid var(--border)}
+.design-card{display:flex;flex-direction:column;gap:7px;width:100%;margin-bottom:5px;padding:12px;border-radius:10px;align-items:start;text-align:left;color:var(--sub);font-size:12px;border:1px solid transparent}
+.design-card.active{background:var(--tint);border-color:var(--selected)}
+.design-card>*{display:flex;align-items:center;width:100%;gap:5px}
+.design-card strong{font-size:14px;color:var(--ink)}
+.design-card strong svg{margin-left:auto;fill:#f7b742;color:#f7b742}
+.design-card.active strong{color:var(--blue)}
+.design-card small{font-size:11px;justify-content:space-between}
+.design-card span span,.design-card strong span,.design-card small span,.design-title h2,.media-controls>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.design-detail{padding:16px 0 18px 21px;display:flex;flex-direction:column;font-size:13px;gap:12px;overflow-wrap:anywhere}
+.design-detail>*{flex:none}
+.design-title,.design-meta,.media-controls,.media-pages,.history-line,.design-warning,.storage-legend,.storage-legend span{display:flex;align-items:center;gap:8px}
+.design-title h2{font-size:18px}
+.design-title .ib{width:26px;height:26px;color:var(--sub)}
+.design-title .fav{color:#f4b631}
+.version-chip{font-size:12px;color:var(--sub);background:var(--soft);padding:4px 8px}
+.design-meta{margin-top:-6px;gap:12px;font-size:12px;color:var(--sub);flex-wrap:wrap}
+.design-meta .tag{padding:1px 0;background:none}
+.design-meta .linkbtn,.media-controls .linkbtn{font-size:12px;padding-block:0;gap:4px}
+.design-detail .actions{margin-top:3px;gap:7px}
+.design-detail .facts{margin:0}
+.design-detail .facts>div{padding:4px 0;border:none}
+.design-detail .facts dt{flex-basis:64px}
+.design-detail .facts dd{font-weight:500}
+.design-empty,.media-board{min-height:145px;border-radius:10px;background:radial-gradient(circle,var(--outline) .85px,transparent 1px) 0 0/14px 14px,var(--soft);box-shadow:inset 0 0 0 1px var(--border);position:relative;display:grid;place-content:center;color:var(--sub);flex:1}
+.design-empty{justify-items:center;gap:9px}
+.media-panel{display:flex;flex-direction:column;gap:9px;min-height:183px;flex:1}
+.media-board>.ib,.media-board>small{position:absolute;right:10px;top:10px;background:var(--bg);border:1px solid var(--border);box-shadow:0 1px 4px #1225340a}
+.media-board>small{left:10px;right:auto;padding:2px 6px;border-radius:5px}
+.media-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:zoom-in;padding:14px 24px;overflow:auto;text-align:center;font-size:13px;overflow-wrap:anywhere}
+.media-image{display:inline-block;position:relative;max-width:100%;max-height:100%;flex:none;line-height:0;filter:drop-shadow(0 3px 7px #1c304118)}
+.media-image img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.media-stage{container-type:size}
+.media-image img{max-width:100cqw;max-height:100cqh}
+.zoomed .media-stage{cursor:zoom-out;align-items:start;justify-content:start}
+.zoomed .media-image{max-width:none;max-height:none;margin:auto}
+.zoomed .media-image img{max-width:200cqw;max-height:200cqh}
+.playing .media-stage{cursor:default}
+.media-hotspot{position:absolute;border:1px solid #2f76ee;background:#388eff33;border-radius:3px}
+.media-hotspot:hover{background:#388eff55}
+.media-controls{color:var(--sub);font-size:12px;flex-wrap:wrap}
+.media-controls>span{flex:1}
+.media-pages{gap:4px;overflow:auto;max-width:50%}
+.media-pages button{width:25px;height:23px;border-radius:5px;background:var(--soft);color:var(--sub);flex:none;font-size:11px}
+.media-pages .active{background:var(--selected);color:var(--blue);font-weight:600}
+.dialog.wide{width:min(1000px,94vw);padding:18px}
+.media-panel.large{height:calc(100vh - 148px);margin-top:14px}
+.design-warning,.design-note,.import-hint{font-size:12px;line-height:1.6;border-radius:8px;padding:9px 12px}
+.design-warning{background:var(--peach);color:var(--orange)}
+.design-warning span{flex:1}
+.design-warning .linkbtn{font-size:12px;padding:0}
+.design-progress progress{margin-top:6px;width:100%;accent-color:var(--blue)}
+.design-note,.import-hint{background:var(--soft);color:var(--sub)}.design-note.success{color:var(--green);background:var(--mint)}
+.history-line{padding:5px 9px;border-radius:8px;gap:6px}
+.history-line.current{background:var(--tint)}
+.history-item{flex:1;justify-content:start;font-size:13px;white-space:normal;overflow-wrap:anywhere;padding:8px 0}
+.history-item time{color:var(--sub);font-size:11px}.history-item .tag{margin-left:auto}
+#importFields .field>span{flex:none;width:68px;color:var(--sub)}
+#importFields .field{margin-top:10px}
+#importFields input{margin-top:0}
+#importFields select{min-width:0}
+#coordinates label{display:flex;align-items:center;gap:6px;min-width:0}
+#coordinates input{padding:6px 9px;background:var(--bg);border:1px solid var(--outline);border-radius:8px;min-width:0;width:100%}
+.import-hint{margin-top:14px}
+.storage-box{padding:20px}.storage-box strong{font-size:23px}
+.storage-meter{display:flex;overflow:hidden;height:11px;border-radius:8px;background:var(--soft);margin:12px 0}
+.storage-legend{flex-wrap:wrap;gap:9px 18px;font-size:12px;color:var(--sub)}
+.storage-legend i{width:9px;height:9px;border-radius:3px}
+.size-0{background:#18b79b}.size-1{background:#3269ef}.size-2{background:#9475ef}.size-3{background:#f4ad39}
+@media(max-width:980px){
+ .design-detail{padding-left:13px;gap:9px}.design-list{padding-right:9px}.design-card{padding:10px}
+ .design-title h2{font-size:16px}.design-meta{gap:7px;margin-top:-3px}.design-tabs{gap:12px}
+ .design-tabs button{gap:4px;font-size:12px}.design-detail .actions .secondary,.design-detail .actions .primary{font-size:12px;padding-inline:10px}
+ .design-detail .actions button svg{display:none}.design-panes{grid-template-columns:173px minmax(0,1fr)}
+}
+@media(max-width:900px) and (min-width:800px),(max-width:680px){
+ .design-panes{display:flex;flex-direction:column}.design-list{padding:9px 0;display:flex;gap:6px;flex:none;border-bottom:1px solid var(--border);border-right:0}
+ .design-card{width:172px;flex:none;margin:0;gap:3px;padding:7px 9px}.design-card strong{font-size:13px}.design-card small{display:none}
+ .design-detail{padding:10px 0 14px;flex:1}.design-tabs{gap:10px}.design-tabs .ic{display:none}
+ .design-tabs button{font-size:12px}.design-meta{gap:6px}.design-meta .linkbtn{margin-left:0!important}
+}
+@media(max-height:660px){.design-detail{gap:8px;padding-top:10px}.design-detail .facts>div{padding:2px 0}.task-center .pageHeading{padding-top:10px}}
+@media(max-width:460px){.design-tabs small,.design-detail .actions button svg{display:none}.design-tabs button{padding-inline:1px}.design-tabs{gap:8px}.media-controls>span{display:none}.design-title .ib{width:22px}.design-title{gap:4px}}
+</style><body><div id="app"></div><div id="layer"></div><div id="toast" hidden role="status"></div><div id="down" hidden>与本机助手连接中断，请重新打开 Figma Link 3。</div><script>const paths={
+ branch:'M6 7v10M18 7q0 6-6 6t-6 4M8.5 4.5a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0M20.5 4.5a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0M8.5 19.5a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0',
+ edit:'M4 16 16 4l4 4L8 20l-5 1ZM13 7l4 4',
+ info:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M12 12v5M12 7h.1',
+ download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+ image:'M3 4h18v16H3ZM3 18l5-5 3 3 5-6 5 5M10 9a2 2 0 1 1-4 0a2 2 0 1 1 4 0',
+ zoom:'M10 3a7 7 0 1 0 .01 0M15 15l6 6M7 10h6m-3-3v6',
+ archive:'M3 3h18v5H3ZM5 8v12h14V8M10 12h4',
+ stop:'M5 5h14v14H5Z',
+ files:'M4 4h6l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM2 10h20',
+ folder:'M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z',
+ star:'m12 2 3.1 6.4 7.1 1-5.1 5 1.2 7.1-6.3-3.4-6.3 3.4 1.2-7.1-5.1-5 7.1-1Z',
+ tasks:'M6 5H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1M8 4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2H8ZM8 14l3 3 5-6',
+ link:'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19',
+ settings:'M10 2h4l.7 2.4 2 .9 2.3-1.1 2.7 3.1-1.4 2.1.6 2.1 2 1.2-.8 3.9-2.5.3-1.4 1.7.4 2.3-3.7 1.7-1.7-1.8h-2.4l-1.7 1.8-3.7-1.7.4-2.3-1.4-1.7-2.5-.3-.8-3.9 2-1.2.6-2.1-1.4-2.1L5 4.2l2.3 1.1 2-.9ZM15.7 12a3.7 3.7 0 1 1-7.4 0 3.7 3.7 0 1 1 7.4 0',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.5 2.6q-1.5.7-1.5 2M12 17h.01',
+ plus:'M5 12h14M12 5v14',minus:'M5 12h14', x:'m6 6 12 12M6 18 18 6',
+ 'chevron-down':'m6 9 6 6 6-6','chevron-right':'m9 6 6 6-6 6','chevron-left':'m15 6-6 6 6 6',
+ 'arrow-up-right':'M6 18 18 6M6 6h12v12','arrow-left':'m10 5-7 7 7 7M3 12h18','arrow-right':'m14 5 7 7-7 7M21 12H3',
+ 'refresh-cw':'M21 9a9 9 0 0 0-15-4L3 8M3 3v5h5m-5 7a9 9 0 0 0 15 4l3-3m0 5v-5h-5',
+ menu:'M3 5h18M3 12h18M3 19h18', check:'M4 12l5 5L20 6', more:'M5 12h.1m6.8 0h.1m6.8 0h.1',
+ frame:'M2 6h20M2 18h20M6 2v20M18 2v20',layers:'m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5',
+ 'external-link':'M13 3h8v8M11 13 21 3M9 5H5Q3 5 3 7v12q0 2 2 2h12q2 0 2-2v-4',
+ search:'M17.5 10.5a7 7 0 1 0-14 0 7 7 0 1 0 14 0M16 16l5 5',
+ grid:'M4 3h5q1 0 1 1v5q0 1-1 1H4q-1 0-1-1V4q0-1 1-1Zm11 0h5q1 0 1 1v5q0 1-1 1h-5q-1 0-1-1V4q0-1 1-1ZM4 14h5q1 0 1 1v5q0 1-1 1H4q-1 0-1-1v-5q0-1 1-1Zm11 0h5q1 0 1 1v5q0 1-1 1h-5q-1 0-1-1v-5q0-1 1-1Z',
+ list:'M4 6h.2M4 12h.2M4 18h.2M9 6h12M9 12h12M9 18h12',
+ box:'M3 5h18v14H3ZM9 5v14',wifi:'M2 8q10-8 20 0M5.5 12q6.5-5 13 0M9 16q3-2.5 6 0M12 19h.01',
+ battery:'M3 6h15q2 0 2 2v8q0 2-2 2H3q-2 0-2-2V8q0-2 2-2M23 10v4M4 9h12v6H4Z',
+ slider:'M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ filter:'M3 5h18M6 12h12M9 19h6',sort:'M8 3 4 7M8 3v18M16 21l4-4M16 21V3',
+ monitor:'M4 3h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V5q0-2 2-2M8 21h8m-4-4v4',
+ cloud:'M6 19a5 5 0 1 1-.25-10A7.2 7.2 0 0 1 20 11a4.2 4.2 0 0 1-1.5 8Z',
+ code:'m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16', clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+ trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+ unplug:'M9 14l-3 3 1 1a4 4 0 0 0 5.7 0l1.8-1.8-7-7L5.7 11a4 4 0 0 0 0 5.7l1 1M18 6l3-3M6 18l-3 3M21 14l-10-10 1.7-1.7A4 4 0 0 1 18 3l3 3a4 4 0 0 1 .3 5.3Z',
+ msg:'M6 3h12q3 0 3 3v9q0 3-3 3h-7l-6 4v-4q-2 0-2-3V6q0-3 3-3ZM8 9h8M8 13h5',
+ play:'M6 3v18l14-9Z',alert:'M12 4 2 21h20ZM12 10v4m0 3v.1',bell:'M5 10a7 7 0 1 1 14 0q0 5 2 7H3q2-2 2-7M10 21q2 2 4 0',
+ copy:'M8 8h13v13H8ZM4 16H3V3h13v1'
+}
+function icon(n,s=18){return '<svg class="ic" aria-hidden="true" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(n==='more'?3.6:1.8)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+(paths[n]||paths.box)+'"/></svg>'}
+function logo(s=26){return '<svg width="'+s+'" height="'+s+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="logo'+s+'" x2="0.35" y2="1"><stop stop-color="#30455c"/><stop offset="1" stop-color="#131c2d"/></linearGradient></defs><rect x="7" y="7" width="106" height="106" rx="25" fill="url(#logo'+s+')"/><g fill="none" stroke-linecap="round" stroke-width="9.5"><path d="M57 33H44a16.5 16.5 0 0 0 0 33h24" stroke="#6ce4c0"/><path d="M63 87h13a16.5 16.5 0 1 0 0-33H52" stroke="#fff"/></g></svg>'}
+function figMark(s=20){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 30 30"><path fill="#f24e1e" d="M15 0h-5a5 5 0 0 0 0 10h5z"/><path fill="#ff7262" d="M15 0h5a5 5 0 0 1 0 10h-5z"/><path fill="#a259ff" d="M15 10h-5a5 5 0 1 0 0 10h5z"/><circle fill="#1abcfe" cx="20" cy="15" r="5"/><path fill="#0acf83" d="M15 20h-5a5 5 0 1 0 5 5z"/></svg>'}
+
+'use strict'
+const collapsedFiles=new Set()
+const fileLabel=f=>f.alias||f.branchName||f.name||f.originalName||'未命名文件'
+const mainLabel=f=>f.parent&&(file(f.parent)?fileLabel(file(f.parent)):f.parentName||'未关联主文件')
+const filePath=f=>[mainLabel(f),fileLabel(f)].filter(Boolean).join(' / ')
+const fileStatus=['本地已连接','待连接','云端可读','等待重连','已断开','需授权','无访问权限']
+function fileIcon(f){
+ const hue=[218,282,153,335,18,188,258,205][Array.from(f.key).reduce((n,c)=>(31*n+c.charCodeAt(0))%8,0)]
+ const shape=f.parent?icon('branch',17):`<svg width="22" height="24" viewBox="0 0 22 24" fill="currentColor"><path d="M2 4Q2 1 5 1H14L20 7V20Q20 23 17 23H5Q2 23 2 20Z"/><path fill="#fff" opacity=".55" d="M14 1V5Q14 7 16 7H20Z"/><path stroke="#fff" stroke-width="1.5" stroke-linecap="round" d="M7 11H15M7 16H15M8.5 9.5V17.5M13.5 9.5V17.5"/></svg>`
+ return `<span class="file-icon ${f.parent?'branch-icon':''}" style="--h:${hue}" aria-hidden="true">${shape}</span>`
+}
+function fileAction(f,detail=false){
+ const live=f.access==='本地已连接',retry=f.off||['等待重连','已断开'].includes(f.access)
+ return btn((live?'visit:':'connect:')+f.key,live?'在 Figma 中打开':retry?'重新连接':'连接插件',live?'external-link':retry?'refresh-cw':'link',detail?'primary':'file-action'+(live?' live':''))
+}
+function fileItems(){
+ const term=query.toLowerCase().trim()
+ const items=s.files.filter(f=>{
+  if(page==='group'&&f.group!==group||page==='star'&&!f.star||filter&&f.access!==filter)return false
+  return !term||[filePath(f),f.originalName,f.branchName,f.key].some(n=>n?.toLowerCase().includes(term))
+ }).sort((a,b)=>(reverse?1:-1)*((a.updated||0)-(b.updated||0)))
+ const parents=new Set(items.filter(f=>!f.parent).map(f=>f.key))
+ const children=new Map(),roots=[]
+ for(const f of items){
+  if(!parents.has(f.parent)){roots.push(f);continue}
+  if(!children.has(f.parent))children.set(f.parent,[])
+  children.get(f.parent).push(f)
+ }
+ function entry(f,nested,last){
+  const count=children.get(f.key)?.length||0,closed=collapsedFiles.has(f.key)&&!term
+  const name=fileLabel(f),desc=(!nested||grid)&&mainLabel(f)
+  const toggle=count&&!grid&&!term?ib('fold:'+f.key,closed?'chevron-right':'chevron-down',(closed?'展开':'收起')+name+'的分支','fold'):'<span class="fold"></span>'
+  const date=f.updated?new Date(f.updated*1000).toLocaleDateString('zh-CN',{month:'short',day:'numeric'}):'—'
+  return `<div data-a="detail:${esc(f.key)}" class="frow filerow ${nested?'child':''} ${last?'last':''}">
+  <div class="fname">${toggle}${fileIcon(f)}
+  <button class="filename" data-a="detail:${esc(f.key)}" title="${esc(filePath(f))}"><span>${esc(name)}</span>${desc?'<small>'+esc(desc)+'</small>':''}</button>
+  ${count?'<span class="branch-count">'+count+' 个分支</span>':''}
+  ${ib('star:'+f.key,'star',f.star?'取消收藏':'收藏',f.star?'fav':'notfav')}</div>
+  ${status(f)}<span class="timecol">${esc(date)}</span>
+  <div class="file-buttons">${fileAction(f)}${ib('more:'+f.key,'more','管理 '+name,'dots')}</div></div>`
+ }
+ const rows=roots.map(f=>{
+  const kids=children.get(f.key)||[]
+  return entry(f)+(grid||term||!collapsedFiles.has(f.key)?kids.map((k,i)=>entry(k,true,i===kids.length-1)).join(''):'')
+ }).join('')
+ const table=rows?`<div class="${grid?'file-cards':'filetable'}">${grid?'':`<div class="frow tablehead"><div>文件名称</div><div>连接状态</div>${btn('sort','最近使用'+icon('chevron-down',13),'','timecol'+(reverse?' asc':''))}<div>操作</div></div>`}${rows}</div>`:`<div class="empty"><div class="tint">${icon('files',26)}</div><h3>${term||filter?'未找到匹配的文件':page==='star'?'还没有收藏':page==='group'?'分组里还没有文件':'添加第一份 Figma 文件'}</h3>
+ <p>${term||filter?'换个关键词或清除筛选。':page==='star'?'点击文件名右侧的星标即可收藏。':'粘贴文件、分支或画板链接，也可以直接在 Codex 对话中指定。'}</p>
+ ${term||filter?btn('clear','清除筛选'):page==='star'?btn('go:files','查看我的文件'):btn('add','添加文件','plus','primary')}</div>`
+ const branches=items.filter(f=>f.parent).length
+ return {table,summary:`${items.length-branches} 个文件　·　${branches} 个分支　·　${items.filter(f=>f.access==='本地已连接').length} 个本地连接`}
+}
+function list(){
+ const {table,summary}=fileItems()
+ return `<div class="library">${title(btn('add','添加文件','plus','primary'))}
+ <div class="toolbar"><label class="search">${icon('search',17)}<input type="search" id="search" placeholder="搜索文件或分支" aria-label="搜索文件或分支" value="${esc(query)}"><kbd>⌘ K</kbd></label><div class="push"></div>
+ <label class="file-filter">${icon('filter',15)}<select id="filter" aria-label="连接状态"><option value="">全部状态</option>${fileStatus.map(label=>`<option ${filter===label?'selected':''}>${label}</option>`).join('')}</select>${icon('chevron-down',13)}</label>
+ <div class="seg">${ib('list','list','列表视图',!grid?'active':'')}${ib('grid','grid','网格视图',grid?'active':'')}</div></div></div>
+ <div class="filebody">${s.waiting?'<div class="linkReminder">插件正在等待确认。请回到 Figma 核对文件，点击「确认关联当前文件」。</div>':''}<div id="fileRows">${table}</div></div>
+ <footer class="fileFoot"><span>${summary}</span>${btn('go:connect',(s.remote?'已连接开发机':'开发机连接中')+icon('chevron-right',13),'','')}</footer>`
+}
+function searchFiles(){
+ const {table,summary}=fileItems()
+ $('#fileRows').innerHTML=table
+ $('.fileFoot span').textContent=summary
+ $('.filebody').scrollTop=0
+}
+function fileMenu(f,anchor){
+ const pop=document.createElement('div')
+ pop.className='file-menu'
+ const item=(key,label,glyph,css='')=>btn(key+':'+f.key,label,glyph,css)
+ pop.innerHTML=item('detail','文件详情','info')+item('alias','编辑别名','edit')+item('star',f.star?'取消收藏':'收藏文件','star')+item('move','移动到分组','folder')+'<hr>'+(f.off?'':item('disconnect','断开连接','unplug'))+item('remove','移除文件','trash','red')
+ $('#app').append(pop)
+ const r=anchor.getBoundingClientRect()
+ pop.style.top=Math.max(5,r.bottom+pop.offsetHeight+6>innerHeight?r.top-pop.offsetHeight-4:r.bottom+4)+'px'
+ pop.style.right=Math.min(innerWidth-pop.offsetWidth-4,innerWidth-r.right)+'px'
+ pop.querySelector('button').focus({preventScroll:true})
+}
+function dismissMenu(){$('.file-menu')?.remove()}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.file-menu'))dismissMenu()})
+document.addEventListener('scroll',e=>{if(!e.target.closest?.('.file-menu'))dismissMenu()},true)
+window.addEventListener('resize',dismissMenu)
+function fileDetails(f){
+ const key=f.key,line=(label,value,after='')=>`<div><dt>${label}</dt><dd>${esc(value||'—')}${after}</dd></div>`
+ const cloud=s.cloud&&!f.off
+ return `<div class="file-banner">${fileIcon(f)}<strong>${esc(fileLabel(f))}</strong>${status(f)}</div>
+ <dl class="facts">
+ ${f.parent?line('主文件',mainLabel(f)):''}
+ ${line(f.parent?'分支原名':'文件原名',f.branchName||f.originalName||f.name)}
+ ${line('本地别名',f.alias||'未设置',btn('alias:'+key,'编辑','','linkbtn'))}
+ ${line('文件分组',f.group||'未分组',btn('move:'+key,'移动','','linkbtn'))}
+ ${f.managed===false?line('文件来源','云端发现',btn('adopt:'+key,'加入管理','','linkbtn')):''}
+ ${line('文件标识',key)}
+ ${f.access==='本地已连接'?line('当前页面',f.page):''}
+ ${!f.parent&&cloud?line('分支发现',s.files.filter(b=>b.parent===key).length+' 个分支',btn('branches:'+key,'刷新分支','','linkbtn')):''}
+ ${cloud?line('云端访问','',btn('check:'+key,'检测云端读取','','linkbtn')):''}</dl>
+ <div class="actions">${btn('remove:'+key,'移除文件','','linkbtn red')}<span class="push"></span>${f.off?'':btn('disconnect:'+key,'断开连接')}${fileAction(f,true)}</div>`
+}
+
+'use strict'
+// Only ordinary commands return a state snapshot. Media and target lookups never replace it.
+function designRead(route,data){
+ return desktop?nativeRequest(++serial,route,data):browserRequest(route,data)
+}
+const designTabs={pending:'待导入',running:'执行中',done:'已完成',error:'异常',star:'已收藏',records:'操作记录'}
+let designTab='',selectedDesign='',view={id:'',kind:'preview',index:0,play:false,zoom:false}
+const designByID=id=>s.designs.find(j=>j.id===id)
+const designCode=j=>encodeURIComponent(j.id)
+const designGroup=j=>j.series||j.id
+const designVersions=j=>s.designs.filter(v=>designGroup(v)===designGroup(j))
+const targetLabel=j=>j.target?file(j.target)?filePath(file(j.target)):'文件已移除':'待指定文件'
+function locationLabel(j){
+ const label=[j.page,j.section].filter(Boolean).join(' / ')||(j.node?'节点 '+j.node:'导入时选择')
+ if(j.placement==='point')return label+' · X '+j.x+'，Y '+j.y
+ if(j.placement==='right')return label+' · 参考画板右侧'
+ return label
+}
+const designTime=j=>j.created?new Date(j.created*1000).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—'
+const designStar=j=>ib('design-star:'+designCode(j),'star',j.star?'取消收藏此版本':'收藏此版本',j.star?'fav':'')
+const designBadge=j=>tag(j.fault==='shot'?'待取图':j.fault==='offline'?'待同步':designTabs[j.state]||'未知',{pending:'amber',running:'blue',done:'green',error:'red'}[j.state])
+const designButton=(j,action,label,glyph='',css='secondary')=>btn('design-'+action+':'+designCode(j),label,glyph,css)
+// Group versions within each status. An imported version must remain locatable
+// while a newer design in the same series is waiting for confirmation.
+function latestDesigns(){
+ const seen=new Set()
+ return s.designs.filter(j=>{
+  const key=JSON.stringify([designGroup(j),j.state])
+  if(seen.has(key))return false
+  seen.add(key)
+  return true
+ })
+}
+function taskCount(){
+ return latestDesigns().filter(j=>['pending','running','error'].includes(j.state)).length+s.tasks.filter(t=>!t.Done&&!t.Failed).length
+}
+function taskCenter(){
+ const latest=latestDesigns(),groups={star:s.designs.filter(j=>j.star),records:s.tasks}
+ for(const k of ['pending','running','done','error'])groups[k]=latest.filter(j=>j.state===k)
+ if(!designTab)designTab=groups.pending.length?'pending':latest[0]?.state||(s.tasks.length?'records':'pending')
+ if(s.review)designTab='records'
+ const list=groups[designTab]||[]
+ const header=title()+`<div class="design-tabs">${Object.entries(designTabs).map(([k,label])=>{
+  const count=groups[k].length
+  return btn('design-tab:'+k,label+(count?'<small>'+count+'</small>':''),k==='star'?'star':'',k===designTab?'active':'')
+ }).join('')}</div>`
+ if(designTab==='records')return header+`<div class="design-records">${taskList()}</div>`
+ const j=designByID(selectedDesign)
+ const host=x=>designTab==='star'?x:list.find(v=>x.state===designTab&&designGroup(x)===designGroup(v))
+ const current=j&&list.includes(host(j))?j:list[0]
+ if(!current){
+  selectedDesign=''
+  const hint={pending:'在 Codex 中生成设计稿后，可在这里预览并选择放置位置。',star:'点击任务标题旁的星标，长期保留该版本。',running:'正在导入的任务会显示在这里。',done:'导入完成后，可以查看实图和定位画板。',error:'导入遇到问题时，可在这里查看详情并处理。'}
+  return header+`<div class="empty"><div class="tint">${icon(designTab==='star'?'star':'tasks',26)}</div><h3>暂无${designTabs[designTab]}的任务</h3><p>${hint[designTab]}</p></div>`
+ }
+ selectedDesign=current.id
+ const cards=list.map(v=>{
+  const card=`<strong><span>${esc(v.name)}</span>${v.star?icon('star',14):''}</strong>
+  <span>${icon(file(v.target)?.parent?'branch':'files',13)}<span>${esc(targetLabel(v))}</span></span>
+  <small><span>${esc(v.version)} · ${v.frames?.length||0} 张</span><time>${esc(designTime(v))}</time></small>`
+  return designButton(v,'select',card,'','design-card'+(v===host(current)?' active':''))
+ }).join('')
+ return header+`<div class="design-panes"><div class="design-list">${cards}</div>${designPanel(current)}</div>`
+}
+function designNotice(j){
+ if(j.state==='running'){
+  const percent=Math.max(0,Math.min(100,Number(j.progress)||0))
+  return `<div class="design-progress"><div class="split"><strong>${esc(j.step||'正在检查设计稿')}</strong>${percent}%</div><progress max="100" value="${percent}"></progress></div>`
+ }
+ if(j.error||j.fault||j.state==='error')return `<div class="design-warning">${icon('alert',15)}<span>${esc(j.error||issueName(j))}</span>${designButton(j,'issue','查看详情','','linkbtn')}</div>`
+ const message=[j.state==='done'?'已写入 '+(j.results?.length||0)+' 张画板':'',j.note].filter(Boolean).join(' · ')
+ return message?`<div class="design-note ${j.state==='done'?'success':''}">${esc(message)}</div>`:''
+}
+function primaryActions(j){
+ const primary=(action,label,ic)=>designButton(j,action,label,ic,'primary')
+ if(j.state==='running')return designButton(j,'stop','停止导入','stop','secondary red')
+ if(j.state==='done'){
+  const extra=j.fault==='shot'?designButton(j,'shots','重新取图','refresh-cw'):j.sourceGone?'':designButton(j,'copy','再导入一份','copy')
+  return extra+primary('locate','定位画板','external-link')
+ }
+ if(j.fault||j.state==='error')return primary('issue',({partial:'核对画板',unknown:'检查画布',failure:'重试',space:'调整分区',offline:'查看详情'})[j.fault]||'重新检查','refresh-cw')
+ return j.sourceGone?'<small>源文件已清理</small>':primary('import','导入设计稿','download')
+}
+function designPanel(j){
+ const id=designCode(j),versions=designVersions(j)
+ if(view.id!==j.id)view={id:j.id,kind:j.previews?'preview':'shot',index:0,play:false,zoom:false}
+ return `<article class="design-detail" data-id="${esc(j.id)}">
+ <div class="design-title"><h2 title="${esc(j.name)}">${esc(j.name)}</h2>
+ ${designButton(j,'versions',esc(j.version)+icon('chevron-down',13),'','version-chip')}
+ <span class="push"></span>${designStar(j)}${ib('design-more:'+id,'more','更多操作')}</div>
+ <div class="design-meta">${designBadge(j)}${versions[0]!==j?'<span>历史版本</span>':''}<time>${esc(designTime(j))}</time><span>${j.frames?.length||0} 张画板</span>
+ ${versions.length>1?designButton(j,'versions','历史版本','clock','linkbtn push'):''}</div>
+ ${mediaPanel(j,false)}
+ ${designNotice(j)}
+ <dl class="facts"> <div><dt>目标文件</dt><dd>${esc(targetLabel(j))}</dd></div><div><dt>放置位置</dt><dd>${esc(locationLabel(j))}</dd></div></dl>
+ <div class="actions">${designButton(j,'details','任务详情','info','linkbtn')}<span class="push"></span>${primaryActions(j)}</div></article>`
+}
+function chooseVersion(j,preferStar=false){
+ selectedDesign=j.id
+ designTab=preferStar&&j.star?'star':j.state
+ close()
+ $('.design-card.active')?.scrollIntoView({block:'nearest',inline:'nearest'})
+}
+function versionDialog(j){
+ const history=designVersions(j).map((v,i)=>`<div class="history-line ${v===j?'current':''}">
+ ${designButton(v,'version',`<strong>${esc(v.version)}</strong>${i?'':'<small>最新</small>'}<time>${esc(designTime(v))}</time>${designBadge(v)}`,'','history-item')}
+ ${designStar(v)}</div>`).join('')
+ showDialog('versions','设计版本',`<p>${esc(j.name)}</p>${history}`)
+}
+function detailDialog(j){
+ const entries=[['任务编号',j.id],['方案版本',j.name+' · '+j.version],['设计画板',j.frames?.join('、')],['目标文件',targetLabel(j)],['放置位置',locationLabel(j)],['目标节点',j.node],['原型连线',j.canPlay?'包含原型交互':''],['源文件',j.sourceGone?'已清理':j.size?byteLabel(j.size):''],['相关说明',j.note],['异常详情',j.error],['导入结果',j.results?.map(x=>x.name+'（'+x.id+'）').join('、')]]
+ const rows=entries.filter(([k,v])=>v).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')
+ showDialog('details','任务详情',`<dl class="facts">${rows}</dl>`,btn('close','关闭')+(j.previews||j.shots?designButton(j,'preview','查看预览','','primary'):''))
+}
+function designMenu(j){
+ let items=designButton(j,'details','任务详情','info')+designButton(j,'versions','设计版本','clock')+designButton(j,'star',j.star?'取消收藏此版本':'收藏此版本','star')
+ if(j.state==='done'&&!j.sourceGone&&j.results?.length){
+  items+=designButton(j,'copy','再导入一份','copy')+designButton(j,'replace','覆盖已有画板','layers','secondary red')
+ }
+ if(j.state!=='running')items+=designButton(j,'delete','删除此版本','trash','secondary red')
+ showDialog('design-menu','更多操作',`<p>${esc(j.name)} · ${esc(j.version)}</p><div class="buttons">${items}</div>`)
+}
+
+const mediaReads=new Map()
+let recentMedia
+function mediaPanel(j,large){
+ const id=designCode(j)
+ const kind=view.kind==='shot'&&j.shots?'shot':j.previews?'preview':'shot'
+ view.kind=kind
+ const count=kind==='shot'?j.shots:j.previews
+ if(!count)return `<div class="design-empty">${icon('image',26)}${j.previewGone?'预览已清理':'暂无预览图'}</div>`
+ if(view.index>=count)view.index=0
+ const index=view.index,play=large&&view.play&&kind==='preview'
+ const buttons=Array.from({length:count},(_,i)=>`<button data-a="design-frame:${esc(id)}:${i}" title="${esc(j.frames?.[i])}" class="${i===index?'active':''}">${i+1}</button>`).join('')
+ const tools=(j.interactive&&kind==='preview'?designButton(j,'play',play?'退出交互':'交互预览','play','linkbtn'):'')+
+ (j.previews&&j.shots?designButton(j,'swap',kind==='preview'?'画板实图':'方案预览','image','linkbtn'):'')
+ return `<div class="media-panel ${large?'large':''}">
+ <div class="media-board ${large&&view.zoom?'zoomed':''} ${play?'playing':''}">
+ <div class="media-stage" data-media="${esc(j.id)}" data-kind="${kind}" data-index="${index}" ${play?'':'data-a="design-'+(large?'zoom':'preview')+':'+esc(id)+'"'}>正在读取预览…</div>
+ ${kind==='shot'?'<small>画板实图</small>':''}${ib('design-'+(large?'zoom':'preview')+':'+id,'zoom',large?'切换放大比例':'查看大图')}</div>
+ <div class="media-controls"><div class="media-pages">${buttons}</div><span title="${esc(j.frames?.[index])}">${esc(j.frames?.[index])}</span>${tools}</div>
+ ${play?'<small>点击画板中的高亮区域切换画面。</small>':''}</div>`
+}
+function previewDialog(j){
+ showDialog('preview',esc(j.name)+' · '+esc(j.version),mediaPanel(j,true),'','wide')
+ loadDesignMedia($('#layer'))
+}
+async function loadDesignMedia(root){
+ const el=root.querySelector('[data-media]')
+ if(!el)return
+ const {media:id,kind}=el.dataset,index=Number(el.dataset.index),j=designByID(id)
+ const key=JSON.stringify([id,kind,index])
+ try{
+  if(recentMedia?.key!==key&&!mediaReads.has(key)){
+   mediaReads.set(key,designRead('media',{id,kind,index}).finally(()=>mediaReads.delete(key)))
+  }
+  const data=recentMedia?.key===key?recentMedia.data:await mediaReads.get(key)
+  if(!el.isConnected)return
+  if(typeof data?.src!=='string'||!/^data:image\/(png|jpe?g|webp);base64,/i.test(data.src))throw Error('预览格式不可用')
+  recentMedia={key,data}
+  const img=new Image(),area=document.createElement('div')
+  img.alt=j.frames?.[index]||'画板预览'
+  img.onerror=()=>{el.textContent='预览图无法显示';recentMedia=null}
+  img.src=data.src
+  area.className='media-image'
+  area.append(img)
+  // Coordinates are normalized to the image, never to the containing preview panel.
+  if(el.closest('.playing'))for(const spot of data.hotspots||[]){
+   const {x,y,width,height,to}=spot
+   if(![x,y,width,height].every(n=>Number.isFinite(n)&&n>=0&&n<=1)||x+width>1.00001||y+height>1.00001||!Number.isInteger(to)||to<0||to>=j.previews)continue
+   const hot=document.createElement('button')
+   hot.dataset.a='design-frame:'+designCode(j)+':'+to
+   hot.title='跳转到 '+(j.frames?.[to]||'画板 '+(to+1))
+   hot.className='media-hotspot'
+   Object.assign(hot.style,{left:x*100+'%',top:y*100+'%',width:width*100+'%',height:height*100+'%'})
+   area.append(hot)
+  }
+  el.replaceChildren(area)
+ }catch(e){
+  if(!el.isConnected)return
+  el.textContent=e.message+'　'
+  el.insertAdjacentHTML('beforeend',designButton(j,'reload','重新加载','','linkbtn'))
+ }
+}
+function issueName(j){
+ return ({component:'缺少主组件',font:'原组件字体缺失',fallback:'新文字需要候选字体',space:'分区空间不足',failure:'导入失败',unknown:'连接中断，等待核对',partial:'发现部分导入的画板',shot:'画板已写入，截图失败',offline:'等待同步'})[j.fault]||'导入异常'
+}
+function issueDialog(j){
+ const action={
+  component:['请恢复指定主组件或组件库权限，然后重新检查。','import','重新检查'],
+  font:['请安装缺失的字体。已有组件的字体将保持不变。','import','重新检查'],
+  fallback:['仅对缺少指定字体的新建文字使用设计稿提供的候选字体。','fallback','使用候选字体'],
+  space:['允许扩充分区后，将重新检查空位并尝试导入。','expand','允许扩充分区'],
+  unknown:['核对原页面上的实际画板，避免重复写入。','check','检查实际画布'],
+  partial:['保留现有画板。请先在 Figma 中核对，可另建完整副本。','check','重新核对'],
+  shot:['只重新获取实图，已导入的画板保持不变。','shots','重新获取截图'],
+  offline:['连接恢复后可继续接收任务。','network','检查连接']
+ }[j.fault]||['请按提示修复问题，核对目标后重试。','import','重试']
+ const [hint,command,label]=action
+ const partial=j.fault==='partial'?(j.results?.length?designButton(j,'locate','定位画板'):'')+(!j.sourceGone?designButton(j,'copy','另建完整副本'):''):''
+ showDialog('issue',issueName(j),`<div class="note">${esc(j.error||j.note||issueName(j))}</div><p>${esc(hint)}</p><small>${esc(targetLabel(j))}　·　${esc(locationLabel(j))}</small>`,btn('close','取消')+partial+designButton(j,command,label,'','primary'))
+}
+function locateDialog(j){
+ const rows=(j.results||[]).map(r=>`<div class="setting"><strong>${esc(r.name||r.id)}</strong><span class="push"></span>${j.canPlay?btn('play:'+j.target+':'+r.id,'演示','play','linkbtn'):''}${btn('visit:'+j.target+':'+r.id,'定位','external-link','linkbtn')}</div>`)
+ if(!rows.length&&j.target)rows.push(btn('visit:'+j.target+':'+(j.node||''),'在 Figma 中打开','external-link'))
+ showDialog('locate','定位画板',`<p>${esc(targetLabel(j))}　·　${esc(locationLabel(j))}</p>${rows.join('')}`)
+}
+function confirmDesign(j,command){
+ const [label,message]={
+  replace:['确认覆盖','仅覆盖此版本上一次生成的画板。请确认目标和版本。'],
+  delete:['删除此版本','将删除这个版本的本地任务、源文件与预览。Figma 中的画板保留。'],
+  stop:['停止导入','将请求停止本次导入。请等待任务结果，再检查画板。'],
+  expand:['允许扩充分区','将调整原分区的尺寸，为新画板留出空间并继续导入。'],
+  fallback:['使用候选字体','允许此次导入使用设计稿预设的候选字体。']
+ }[command]
+ const title=command==='replace'?'确认覆盖已有画板？':label+'？'
+ const targets=command==='replace'?`<p>${esc(j.results?.map(r=>r.name+'（'+r.id+'）').join('、'))}</p>`:''
+ showDialog('confirm-design',title,`<p>${esc(j.name)} · ${esc(j.version)}</p><div class="infobox">${esc(targetLabel(j))}　·　${esc(locationLabel(j))}${targets}</div><p>${message}</p>`,
+ btn('close','取消')+btn('design-confirm:'+designCode(j)+':'+command,label,'','primary'+(['replace','delete','stop'].includes(command)?' destructive':'')))
+}
+
+// The form holds the exact file and node IDs the user reviewed. A delayed page
+// response cannot populate a newer branch, even if the user switches back.
+let importForm,lookupRevision=0
+function resetImport(){importForm=null;lookupRevision++}
+function optionHTML(options,value){
+ return options.map(([id,name])=>`<option value="${esc(id)}" ${id===value?'selected':''}>${esc(name)}</option>`).join('')
+}
+function namedOptions(items,label){
+ const counts=new Map()
+ for(const item of items)counts.set(label(item),(counts.get(label(item))||0)+1)
+ return items.map(item=>{
+  const key=item.key||item.id,name=label(item)
+  return [key,counts.get(name)>1?name+' · 标识 '+key:name]
+ })
+}
+function startImport(j,mode='start'){
+ if(j.sourceGone)throw Error('此版本源文件已清理。')
+ if(j.target&&!file(j.target))throw Error('请先恢复原目标文件的关联。')
+ const root=f=>f?.parent&&file(f.parent)?f.parent:f?.key
+ const roots=s.files.filter(f=>root(f)===f.key)
+ const fixed=file(j.target),rootKey=root(fixed)
+ const options=[['','请选择文件'],...namedOptions(roots,f=>f.parent?filePath(f):fileLabel(f))]
+ const field=(id,label,content='',disabled=false)=>`<label class="field"><span>${label}</span><select id="${id}" ${disabled?'disabled':''}>${content}</select></label>`
+ const lockedNode=Boolean(j.target&&j.node)
+ importForm={id:j.id,mode,lockedNode}
+ const body=`<div class="infobox"><strong>${esc(j.name)} · ${esc(j.version)}</strong>　${j.frames?.length||0} 张画板</div>
+ <div id="importFields">
+ ${field('destination','目标文件',optionHTML(options,rootKey),!!fixed)}
+ ${field('branch','目标分支')}
+ ${lockedNode?`<div class="infobox">指定位置　${esc(locationLabel(j))}<br>节点标识　${esc(j.node)}</div>`:`
+ <div id="positionFields" hidden>
+ ${field('targetPage','目标页面')}
+ ${field('targetSection','目标分区')}
+ <label class="field" id="newSection" hidden><span>分区名称</span><input id="sectionName" maxlength="60" class="fieldinput" value="${esc(j.name.slice(0,60))}"></label>
+ ${field('placement','放置方式',optionHTML([['auto','自动寻找空位'],['right','指定画板右侧'],['point','指定坐标']],'auto'))}
+ ${field('nearFrame','参考画板')}
+ <div class="field" id="coordinates" hidden><span>起始坐标</span><label>X<input aria-label="X 坐标" type="number" step="any" id="pointX" value="0"></label><label>Y<input aria-label="Y 坐标" type="number" step="any" id="pointY" value="0"></label></div>
+ </div>`}</div>
+ <div class="import-hint" id="importHint" aria-live="polite"></div>`
+ const replace=mode==='replace'
+ showDialog('import',replace?'覆盖已有画板':'导入设计稿',body,btn('close','取消')+designButton(j,'submit',replace?'下一步':'确认导入','','primary'))
+ selectRoot(fixed)
+}
+function selectRoot(fixed){
+ const key=$('#destination').value,branches=s.files.filter(f=>key&&f.parent===key)
+ const opts=[['',!key?'请先选择文件':file(key)?.parent?'已选择分支':'主文件'],...namedOptions(branches,fileLabel)]
+ $('#branch').innerHTML=optionHTML(opts,fixed?.key)
+ $('#branch').disabled=!!fixed||!branches.length
+ loadTarget()
+}
+function importHint(message,label='',enable=false){
+ const button=$('.dialog .primary')
+ $('#importHint').textContent=message
+ button.textContent=label||(importForm.mode==='replace'?'下一步':'确认导入')
+ button.disabled=!enable
+}
+const importKey=()=>$('#branch').value||$('#destination').value
+async function loadTarget(pageID=''){
+ const run=++lookupRevision,form=importForm,key=importKey(),f=file(key)
+ const fields=$('#positionFields')
+ if(fields&&!pageID)fields.hidden=true
+ $('#error').textContent=''
+ form.ready=false
+ form.page=''
+ if(!f){
+  importHint('请先选择文件和目标页面。')
+  if(!s.files.length)$('#importHint').innerHTML=btn('add','添加文件','plus')
+  return
+ }
+ if(f.access!=='本地已连接'){
+  form.blocked=true
+  return importHint('请连接目标文件，回到这里重新检测并确认位置。',f.off||f.access==='等待重连'?'重新连接':'连接插件',true)
+ }
+ form.blocked=false
+ if(form.lockedNode){
+  form.ready=true
+  return importHint('已锁定任务指定的位置，切换文件或选区不会改变目标。','',true)
+ }
+ importHint('正在读取目标页面…')
+ try{
+  const response=await designRead('targets',pageID?{key,page:pageID}:{key})
+  if(run!==lookupRevision||form!==importForm||dialog!=='import')return
+  const pages=response.pages||[]
+  // Selecting a page is explicit. The live canvas and selection can change at any time.
+  if(!pageID){
+   if(!pages.length)throw Error('没有可用的页面。请检查目标文件。')
+   $('#targetPage').innerHTML=optionHTML([['','请选择页面'],...namedOptions(pages,p=>p.name)],'')
+   fields.hidden=false
+   for(const field of ['targetSection','placement','nearFrame'])$('#'+field).parentElement.hidden=true
+   $('#newSection').hidden=$('#coordinates').hidden=true
+   return importHint('请选择要写入的页面。')
+  }
+  const picked=pages.find(p=>p.id===pageID)
+  if(!picked)throw Error('页面已经变化，请重新选择。')
+  const toOptions=list=>namedOptions(list||[],x=>x.name)
+  $('#targetSection').innerHTML=optionHTML([['','页面右侧空白处'],['new','新建分区'],...toOptions(picked.sections)],'')
+  $('#placement').value='auto'
+  $('#placement').parentElement.hidden=false
+  $('#nearFrame').innerHTML=optionHTML([['','请选择画板'],...toOptions(picked.frames)],'')
+  $('#placement').querySelector('[value="right"]').disabled=!picked.frames?.length
+  form.page=pageID
+  form.ready=true
+  importPosition()
+ }catch(e){
+  if(run!==lookupRevision||form!==importForm)return
+  form.blocked=false
+  importHint(e.message||'未能读取目标位置。','重新检测',true)
+ }
+}
+function importPosition(){
+ const right=$('#placement').value==='right',point=$('#placement').value==='point'
+ $('#targetSection').parentElement.hidden=right
+ $('#targetSection').options[0].textContent=point?'页面内':'页面右侧空白处'
+ $('#nearFrame').parentElement.hidden=!right
+ $('#newSection').hidden=right||$('#targetSection').value!=='new'
+ $('#coordinates').hidden=!point
+ importHint(right?'将以指定画板为参考，在其右侧寻找空位。':'只写入本次选择的位置，已有画板保留。','',!right||!!$('#nearFrame').value)
+}
+async function submitImport(j){
+ const form=importForm,key=importKey(),f=file(key)
+ if(!form||form.id!==j.id||!f||j.target&&j.target!==key)throw Error('目标已变化，请重新核对。')
+ if(form.blocked||!form.ready||f.access!=='本地已连接'){
+  if(f.access!=='本地已连接'&&form.blocked){
+   await sync('connect',{key})
+   if(form!==importForm)return
+   form.blocked=false
+   return importHint('请在目标文件中运行插件并确认关联。','重新检测',true)
+  }
+  return loadTarget()
+ }
+ const data={target:key,node:j.node}
+ if(!form.lockedNode){
+  if(!form.page||form.page!==$('#targetPage').value)throw Error('请重新核对目标页面。')
+  data.page=$('#targetPage').selectedOptions[0].textContent
+  data.placement=$('#placement').value
+  const section=$('#targetSection').value
+  data.node=form.page
+  if(data.placement==='right'){
+   data.node=$('#nearFrame').value
+   if(!data.node)throw Error('请选择参考画板。')
+  }else{
+   if(section==='new'){
+    data.section=$('#sectionName').value.trim()
+    if(!data.section)throw Error('请输入分区名称。')
+   }else if(section)data.node=section
+   if(data.placement==='point'){
+    data.x=$('#pointX').valueAsNumber
+    data.y=$('#pointY').valueAsNumber
+    if(!Number.isFinite(data.x)||!Number.isFinite(data.y))throw Error('请填写有效的 X 和 Y 坐标。')
+   }
+  }
+ }
+ if(!data.node)throw Error('请选择目标页面、分区或画板。')
+ if(form.mode==='replace'){
+  form.data=data
+  return confirmDesign(j,'replace')
+ }
+ return runDesign(j,'start',data)
+}
+document.addEventListener('change',e=>{
+ if(!e.target.closest('#importFields'))return
+ const id=e.target.id
+ if(id==='destination')selectRoot()
+ else if(id==='branch')loadTarget()
+ else if(id==='targetPage')loadTarget(e.target.value)
+ else if(importForm.ready)importPosition()
+})
+
+async function runDesign(j,command,data={}){
+ const before=command==='copy'?new Set(s.designs.map(v=>v.id)):null
+ if(['delete','shots','replace','start'].includes(command))recentMedia=null
+ await sync('design',{id:j.id,action:command,...data})
+ const current=designByID(j.id)
+ if(command==='star'){
+  if(dialog==='versions'&&current)return versionDialog(designByID(selectedDesign)||current)
+  return close()
+ }
+ if(command==='copy'){
+  const copy=designVersions(j).find(v=>!before.has(v.id)&&v.state==='pending')
+  if(copy){chooseVersion(copy);return startImport(copy)}
+  designTab='pending';selectedDesign='';close()
+  return toast('副本将在待导入列表中显示。')
+ }
+ if(current)return chooseVersion(current)
+ selectedDesign=''
+ close()
+}
+async function designAction(action,code,arg){
+ if(action==='tab'){
+  if(s.review)return toast('请先处理需要确认的操作。')
+  selectedDesign='';designTab=code;return close()
+ }
+ if(action==='cleanup')return cleanupDialog()
+ if(action==='clean')return cleanStorage()
+ const j=designByID(decodeURIComponent(code))
+ if(!j)throw Error('该任务已移除，请刷新任务列表。')
+ switch(action){
+ case 'select':case 'version':return chooseVersion(j,designTab==='star')
+ case 'versions':return versionDialog(j)
+ case 'details':return detailDialog(j)
+ case 'more':return designMenu(j)
+ case 'issue':return issueDialog(j)
+ case 'locate':return locateDialog(j)
+ case 'network':return go('connect')
+ case 'import':return startImport(j)
+ case 'replace':return startImport(j,'replace')
+ case 'submit':return submitImport(j)
+ case 'stop':case 'expand':case 'fallback':case 'delete':return confirmDesign(j,action)
+ case 'confirm':
+  if(arg==='replace'&&(!importForm?.data||importForm?.id!==j.id||importForm.mode!=='replace'))throw Error('请重新核对覆盖目标。')
+  return runDesign(j,arg,{...(arg==='replace'?importForm.data:{}),confirmed:arg!=='stop'})
+ case 'copy':case 'check':case 'star':case 'shots':return runDesign(j,action)
+ case 'preview':case 'play':case 'frame':case 'swap':case 'zoom':case 'reload':{
+  if(action==='preview'){view.play=false;view.zoom=false}
+  if(action==='swap'){view.play=false;view.kind=view.kind==='shot'?'preview':'shot';view.index=0}
+  if(action==='play'){view.play=dialog!=='preview'||!view.play;view.zoom=false}
+  if(action==='zoom')view.zoom=!view.zoom
+  if(action==='frame'){view.index=+arg;view.zoom=false}
+  if(action==='reload')recentMedia=null
+  if(dialog==='preview'||action==='play'||action==='preview')return previewDialog(j)
+  return paint()
+ }
+ }
+}
+const storageKeys=['pending','source','preview','logs']
+const storageNames=['待导入设计稿','已导入设计源文件','历史设计预览','任务操作记录']
+const totalStorage=()=>storageKeys.reduce((v,k)=>v+(s.storage?.[k]||0),0)
+function byteLabel(value){
+ let v=Number(value)||0,i=0
+ while(v>=1024&&i<4){i++;v/=1024}
+ return Number(v.toFixed(1))+' '+['B','KB','MB','GB','TB'][i]
+}
+function storagePage(){
+ if(!s.storage)return title(btn('go:settings','返回偏好设置','arrow-left'))+'<p>本机助手暂未提供存储信息。</p>'
+ const total=totalStorage(),values=storageKeys.map(k=>s.storage[k]||0)
+ const bar=values.map((v,i)=>`<i class="size-${i}" style="width:${total?v/total*100:0}%"></i>`).join('')
+ const legend=values.map((v,i)=>`<span><i class="size-${i}"></i>${storageNames[i]} ${byteLabel(v)}</span>`).join('')
+ const retention=s.storage.days.map((days,i)=>{
+  const name=storageNames[i+1]
+  const policies=[7,30,60,90,180,0].map(v=>[v,v?v+' 天':'永久保留'])
+  return row(name,['清理后仍可定位已导入的 Figma 画板。','过期后清除本地缓存的预览图。','仅清理已结束的任务记录。'][i],['archive','image','clock'][i],
+   `<select data-policy="${i}" aria-label="${name}的保留周期">${optionHTML(policies,days)}</select>`)
+ }).join('')
+ return `<div class="pageHeading">${ib('go:settings','arrow-left','返回偏好设置')}<h1>存储管理</h1><span class="push"></span>${btn('design-cleanup','手动清理','trash','primary')}</div>
+ <div class="settingsPage"><div class="box storage-box"><strong>${byteLabel(total)}</strong>　<span class="sub">本机占用</span><div class="storage-meter">${bar}</div><div class="storage-legend">${legend}</div></div>
+ <h3>自动清理周期</h3><div class="box">${row('待导入设计稿','保留到你主动导入或删除任务。','clock','长期保留')}${retention}</div>
+ <h3>保留规则</h3><div class="box">${row('收藏的设计版本','长期保留源文件和预览。手动清理也会跳过收藏。','star','')}
+ ${row('开发机暂存','Mac 完整接收新任务后清除对应的暂存副本。','cloud','')}</div></div>`
+}
+function cleanupDialog(){
+ const options=s.storage.removable.map((v,i)=>`<label class="setting"><input type="checkbox" data-clean="${storageKeys[i+1]}" value="${Number(v)}" ${!v?'disabled':i===1?'checked':''}>${storageNames[i+1]}<span class="push">${byteLabel(v)}</span></label>`).join('')
+ showDialog('cleanup','手动清理',`<p>仅清理这台 Mac 上已完成、未收藏的内容，保留待导入任务和 Figma 原稿。清理后无法恢复本地内容。</p>${options}
+ <div class="setting"><strong>预计释放</strong><strong id="estimate" class="push"></strong></div>`,btn('close','取消')+btn('design-clean','确认清理','','primary destructive'))
+ updateEstimate()
+}
+function updateEstimate(){
+ const bytes=Array.from(document.querySelectorAll('[data-clean]:checked')).reduce((n,input)=>n+Number(input.value),0)
+ $('#estimate').textContent=byteLabel(bytes)
+ $('.dialog .primary').disabled=!bytes
+ return bytes
+}
+async function cleanStorage(){
+ if(!updateEstimate())return
+ const data={action:'clean',confirmed:true}
+ document.querySelectorAll('[data-clean]').forEach(input=>{data[input.dataset.clean]=input.checked})
+ await sync('storage',data)
+ recentMedia=null;close();toast('已清理所选本地内容。')
+}
+document.addEventListener('change',async e=>{
+ if(e.target.hasAttribute('data-clean'))return updateEstimate()
+ if(!e.target.hasAttribute('data-policy'))return
+ const days=s.storage.days.slice()
+ days[Number(e.target.dataset.policy)]=Number(e.target.value)
+ document.querySelectorAll('[data-policy]').forEach(el=>{el.disabled=true})
+ try{await sync('storage',{action:'policy',days});toast('已保存清理周期。')}
+ catch(e){report(e)}
+ finally{paint()}
+})
+
+'use strict'
+const $=q=>document.querySelector(q)
+const esc=x=>String(x??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))
+const desktop=window.__FL_DESKTOP__===true
+const ticket=desktop?window.__FL_TICKET__:null
+const key=desktop?'':location.hash.slice(1),system=matchMedia('(prefers-color-scheme:dark)')
+const pending=new Map()
+let composing=false
+let stateSync=null,queuedMenu='',refreshTimer
+if(desktop){
+ // Only AppKit initiates external actions. This local document never navigates.
+ for(const type of ['click','auxclick','submit','drop','dragover']){
+  document.addEventListener(type,e=>{
+   if(type!=='click'&&type!=='auxclick'||e.target.closest?.('a[href],area[href]'))e.preventDefault()
+  },true)
+ }
+ window.flReceive=(id,value,errorString)=>{
+  const wait=pending.get(id)
+  if(!wait)return
+  clearTimeout(wait.timer)
+  pending.delete(id)
+  if(errorString)wait.reject(Error(String(errorString)))
+  else wait.resolve(value)
+ }
+}
+function nativeRequest(id,route,data){
+ return new Promise((resolve,reject)=>{
+  const handler=window.webkit?.messageHandlers?.figmaLink
+  if(!handler||typeof ticket!=='string'||!ticket)throw Error('本机助手尚未就绪，正在重试。')
+  const timer=setTimeout(()=>window.flReceive(id,null,route==='state'?'助手暂未响应，正在重试。':'操作超时，请先检查最新状态。'),route==='state'?6000:30000)
+  pending.set(id,{resolve,reject,timer})
+  try{handler.postMessage(JSON.stringify({id,route,data,ticket}))}
+  catch{window.flReceive(id,null,'未能连接本机助手，正在重试。')}
+ })
+}
+async function browserRequest(route,data){
+ const res=await fetch('/'+route,{method:'POST',headers:{'Content-Type':'application/json','X-Link-Session':key},body:JSON.stringify(data)})
+ const value=await res.json()
+ if(!res.ok)throw Error(value.error||'请从菜单栏重新打开 Figma Link。')
+ return value
+}
+let s,page='',group='',query='',filter='',tid='',dialog='',grid=false,reverse=false,drawer=false,setup=0,serial=0,applied=0,locked=false,shownReview='',toastTimer
+const titles={files:'我的文件',star:'我的收藏',tasks:'任务中心',connect:'连接管理',settings:'偏好设置',help:'使用帮助',storage:'存储管理'}
+const btn=(a,t,i='',c='secondary')=>`<button type="button" data-a="${esc(a)}" class="${c}">${i?icon(i,16):''}${t}</button>`
+const ib=(a,i,t,c='')=>`<button type="button" class="ib ${c}" data-a="${esc(a)}" title="${esc(t)}" aria-label="${esc(t)}">${icon(i,17)}</button>`
+const dot=c=>`<i class="dot ${c}"></i>`
+const tag=(t,c='gray')=>`<span class="tag ${c}">${dot(c)}${esc(t)}</span>`
+const versionText=()=>esc(s.version||'3.1.0')+'（'+esc(s.build||310)+'）'
+const status=f=>tag(f.access,({'本地已连接':'green','云端可读':'blue','已断开':'gray','待连接':'gray'})[f.access]||'amber')
+const file=k=>s.files.find(f=>f.key===k)
+const row=(t,sub,iconName,action)=>`<div class="setting"><div class="leading">${icon(iconName,18)}<div><strong>${esc(t)}</strong><small>${esc(sub)}</small></div></div><div class="push"></div>${action}</div>`
+const heading=()=>page==='group'?group:titles[page]
+const title=(after='')=>`<div class="pageHeading"><h1>${esc(heading())}</h1><div class="push"></div>${after}</div>`
+function toast(t){$('#toast').textContent=t;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,3800)}
+function sync(route='state',data={}){
+ if(route!=='state')return dispatch(route,data)
+ if(!stateSync)stateSync=dispatch(route,data).finally(()=>{stateSync=null})
+ return stateSync
+}
+async function dispatch(route,data){
+ const seq=++serial
+ const value=desktop?await nativeRequest(seq,route,data):await browserRequest(route,data)
+ if(value===null&&route!=='state')return
+ if(!value||!Array.isArray(value.files)||!Array.isArray(value.groups))throw Error('助手返回的文件状态无效，正在重新读取。')
+ if(seq<applied)return
+ applied=seq
+ value.tasks=value.tasks||[]
+ value.designs=value.designs||[]
+ if(!page)page=value.ready?'files':'setup'
+ const changed=JSON.stringify(s)!==JSON.stringify(value)
+ if(s&&page==='tasks'&&selectedDesign&&designTab!=='records'&&designTab!=='star'){
+  const previous=designByID(selectedDesign)
+  if(previous){
+   const next=value.designs.find(v=>v.id===previous.id)
+   if(next&&previous.state!==next.state)designTab=next.state
+  }
+ }
+ s=value
+ if(s.review&&shownReview!==s.review.id){designTab='records';shownReview=s.review.id;page='tasks';tid=s.tasks[0]?.ID}
+ if(page==='setup'&&setup===1&&s.cloud){setup=2;dialog=''}
+ if(s.review&&dialog){$('#layer').hidden=false;$('#layer').classList.add('suspended');paint()}
+ if(!s.review&&dialog)$('#layer').classList.remove('suspended')
+ if(changed&&!dialog&&!composing)paint()
+ $('#down').hidden=true
+ if(queuedMenu){const dest=queuedMenu;queuedMenu='';window.goNative(dest).catch(report)}
+}
+function nav(){
+ const attention=taskCount()
+ const side=(k,i)=>btn('go:'+k,`<span>${titles[k]}</span>${k==='tasks'&&attention?'<b class="numb">'+attention+'</b>':''}`,i,'navlink '+(page===k||k==='settings'&&page==='storage'?'sel':''))
+ return `<aside class="sidebar"><div class="brand">${logo(36)}Figma Link</div><div class="navmain">
+ ${side('files','files')}${side('star','star')}${side('tasks','tasks')}
+ <div class="navlabel">文件分组 ${ib('group','plus','新建分组','push')}</div>
+ ${s.groups.map((g,i)=>btn('folder:'+i,`<i class="square" style="--sq:${['#7386fb','#23b8a9','#ffad53','#bd83ea'][i%4]}"></i><span>${esc(g)}</span>`,'','navlink group '+(page==='group'&&group===g?'sel':''))).join('')}</div>
+ <div class="nfoot">${side('connect','link')}${side('settings','settings')}${side('help','help')}
+ ${btn('go:connect',dot(s.mcp?'green':'amber')+(s.mcp?'Codex 在线':s.remote?'等待 Codex':'检查连接')+icon('chevron-right',13),'','footstat')}</div></aside>
+ <div class="drawerBg" data-a="sidebar"></div>`
+}
+function taskList(){
+ const t=s.tasks.find(t=>t.ID===tid)||s.tasks[0]
+ const state=x=>tag(x.Stage,x.Failed?'red':x.Stage==='仅缓存'?'amber':x.Done?'green':'blue')
+ if(!t&&!s.review)return `<div class="empty"><div class="tint">${icon('tasks',26)}</div><h3>还没有任务</h3><p>在 Codex 中发送目标画板链接和修改要求，执行进度会显示在这里。</p>${btn('go:help','查看使用帮助')}</div>`
+ let r=s.review
+ return `${r?`<div class="note"><b>${esc(r.action)}需确认</b><br>${esc(r.name)} · 画板 ${esc(r.node)} · 图层 ${esc(r.layerName)}（${esc(r.layer)}）${r.changes&&r.action!=='删除图层'?'<br>'+Object.entries(r.changes).map(([k,v])=>esc(({text:'文案',fill:'填充',name:'名称',padding:'内边距',gap:'间距'})[k]||k)+' → '+esc(v)).join('　'):''}<div class="actions">${btn('answer:cancel','取消') }${r.action==='删除图层'?'':btn('answer:copy','保留原稿并复制')}${btn('answer:approve','确认'+esc(r.action),'','primary')}</div></div>`:''}
+ `+(t?`<div class="twopane"><div class="tasklist">${s.tasks.map(x=>btn('task:'+x.ID,`<strong>${esc(x.Name)}</strong><small>${esc(file(x.Key)?.name||'未关联')} · ${esc(x.Time)}</small>${state(x)}`,'','taskitem '+(x.ID===t.ID?'chosen':''))).join('')}</div>
+ <article class="taskdetail"><div class="split"><h2>${esc(t.Name)}</h2>${state(t)}</div>
+ <div class="pairtext">目标　${esc(file(t.Key)?.name||'文件未关联')} ${esc(t.Node)}${t.Ref?'<br>参考　'+esc(file(t.Ref)?.name||'文件已移除'):''}</div>
+ ${t.Error?`<div class="note danger">${esc(t.Error)}</div>`:''}
+ ${t.Detail?`<div class="infobox">${esc(t.Detail)}</div>`:''}
+ ${t.Results&&file(t.Key)&&!file(t.Key).off?`<div class="result"><strong>任务结果</strong><div>${t.Results.map(id=>btn('visit:'+t.Key+':'+id,'画板 '+esc(id),'arrow-up-right','resultbtn')).join('')}</div></div>`:''}
+ <div class="actions">${t.Failed?btn('go:connect','检查连接'):t.Done?'':btn('stop:'+t.ID,'停止任务')}</div></article></div>`:'')
+}
+function connect(){
+ return title(btn('retry','重新检测','refresh-cw'))+`<div class="settingsPage"><h3>设备与服务</h3><div class="box">
+ ${row('这台 Mac','Figma Link 3.1.0（310） · 关闭窗口后仍会留在菜单栏','monitor',tag('助手运行中','green'))}
+ ${row('远程开发机',s.problem||'使用已有设备配置','cloud',s.remote?tag('已连接','green'):tag('正在重连','amber'))}
+ ${row('Codex','在对话中指定目标文件与参考内容','code',s.mcp?tag('在线','green'):tag('等待连接','amber'))}</div>
+ <h3>文件访问</h3><div class="box">
+ ${row('Figma 本地插件','随附版本 3.1.0 · 请在目标文件运行插件并确认关联。','layers',btn('guide','连接插件','link'))}
+ ${row('Figma 云端读取',s.authError||(s.cloud?'已授权，访问范围由 Figma 决定。':s.authorizing?'等待你在浏览器中确认。':'可选，需要在 Figma 注册 OAuth 应用。'),'cloud',s.cloud?btn('logout','断开授权'):btn('oauth','前往授权','arrow-up-right'))}
+ ${row('已关联 '+s.files.length+' 个文件','手动断开后不会自动重连。','files',btn('go:files','管理文件'))}</div>
+ <h3>后台服务</h3><div class="box">${row('退出 Figma Link','暂停后台连接，文件关联记录保留。','unplug',btn('quit','退出助手'))}</div></div>`
+}
+function settings(){
+ const toggle=k=>`<button type="button" role="switch" aria-label="${k==='boot'?'登录时自动启动':'任务通知'}" aria-checked="${s[k]}" class="switch" data-a="toggle:${k}"><span></span></button>`
+ return title()+`<div class="settingsPage">
+ <div class="box"><div class="setting version"><div class="leading">${logo(50)}<div><strong>Figma Link</strong><small>Mac 应用 ${versionText()}　·　Figma 插件 3.1.0</small></div></div><div class="push"></div>${btn('about','关于')}</div></div>
+ <h3>通用</h3><div class="box">
+ ${row('登录时自动启动','登录 Mac 后在菜单栏运行','monitor',toggle('boot'))}
+ ${row('任务通知','提醒设计完成、异常、授权失效和风险确认','bell',toggle('notify'))}
+ ${row('外观','调整窗口主题','grid','<select id="theme" aria-label="外观">'+[['auto','跟随系统'],['light','浅色'],['dark','深色']].map(([k,v])=>`<option value="${k}" ${s.theme===k?'selected':''}>${v}</option>`).join('')+'</select>')}
+ ${s.storage?row('存储管理','当前占用 '+byteLabel(totalStorage())+'，可管理保存周期和本地文件。','archive',btn('go:storage','管理存储空间')):''}</div>
+ <h3>设计与访问</h3><div class="box">
+ ${row('设计稿导入','默认进入待导入列表。明确要求直接写入时，按指定目标执行。','download','')}
+ ${row('目标画板','只使用对话中指定的链接，不跟踪当前选区','frame',tag('按需读取','blue'))}
+ ${row('参考规范','只读取本次明确指定的参考内容','layers',tag('由你指定','blue'))}
+ ${row('保护原稿','冲突时基于最新版本创建副本。删除、覆盖或修改主组件需要确认。','copy',tag('已开启','green'))}</div></div>`
+}
+function help(){
+ return title()+`<div class="settingsPage"><h3>用画板链接发起任务</h3><div class="box">
+ ${row('1　关联文件','复制 Figma 文件或画板链接。多个链接请分行粘贴。','link',btn('add','添加文件'))}
+ ${row('2　在文件中打开插件','选择对应文件并确认，保持插件运行。每个需要读写的文件分别连接。','layers',btn('guide','连接指引'))}
+ ${row('3　在 Codex 说明需求','发送画板链接和操作要求。如需参考其他规范，请附上具体链接。','msg',btn('go:tasks','任务中心'))}</div>
+ <h3>常见问题</h3><div class="box">${row('切换文件后还可以继续吗？','可以保留关联。窗口休眠、插件被关闭或网络异常会暂停实时访问，写入前需恢复连接。','help','')}
+ ${row('如何区别同名文件？','打开文件详情，设置本地别名。别名会同步到插件，首次关联时请核对文件标识。','files','')}
+ ${row('3.0 版插件怎样升级？','Mac 助手更新时会同步更新原目录中的 3.0 版插件。请关闭旧窗口后重新运行，并核对插件版本。','layers',btn('guide','连接指引'))}
+ ${row('如何添加分支？','授权后可从主文件详情刷新分支。未开启云端读取时，直接粘贴分支链接即可。','branch',btn('add','添加文件'))}
+ ${row('如何导入新的设计稿？','打开待导入任务，预览后选择文件、分支和放置位置。写入时请保持目标文件中的插件运行。','download',btn('go:tasks','任务中心'))}</div></div>`
+}
+function wizard(){
+ const views=[
+ [logo(64),'连接这台 Mac',s.remote?'已识别原有设备配置，无需重新配对。':s.problem||'正在检查设备与开发机连接…',s.remote?btn('next','继续','arrow-right','primary'):btn('retry','重新检测','refresh-cw','primary')],
+ [figMark(58),'连接 Figma','本地插件可直接读写当前文件。需要在插件关闭后读取云端内容时，再配置账号授权。',btn('local','使用本地插件','layers','primary')+btn('oauth','前往 Figma 授权','arrow-up-right')],
+ [logo(62),'连接检测',s.files.some(f=>f.access==='本地已连接')?'本地插件已接入文件，打开文件列表查看状态。':s.cloud?'已完成账号授权。添加文件后可检查读取权限。':'插件尚未接入文件。先添加链接，再在目标文件中运行插件。',btn('finish','打开我的文件','arrow-right','primary')+btn('guide','查看插件连接步骤','','linkbtn')]
+ ]
+ const [i,h,desc,actions]=views[setup]
+ return `<div class="window setup"><div class="wizard"><div class="steps">${['连接设备','授权 Figma','连接检测'].map((t,n)=>`<div class="${n<=setup?'now':''}"><b>${n+1}</b>${t}</div>`).join('<i></i>')}</div>
+ <div class="center"><div class="setupico">${i}</div><h1>${h}</h1><p>${esc(desc)}</p>
+ <div class="setupcard"><div class="split">远程开发机 ${s.remote?tag('已连接','green'):tag('未连接','amber')}</div><div class="split">Codex ${s.mcp?tag('在线','green'):tag('等待连接','amber')}</div>
+ ${setup===2?`<div class="split">插件读写 ${tag(s.files.filter(f=>f.access==='本地已连接').length+' 个文件','blue')}</div>`:''}</div>
+ <div class="wizardActions">${actions}</div></div>${btn('finish','进入文件管理','','linkbtn')}</div></div>`
+}
+function paint(){
+ if(!s)return
+ document.documentElement.classList.toggle('dark',s.theme==='dark'||s.theme==='auto'&&system.matches)
+ const focus=document.activeElement?.id, caret=focus==='search'?$('#search').selectionStart:null
+ const sc=$('.scroll,.filebody')?.scrollTop||0,ts=$('.tasklist,.design-list')?.scrollTop||0
+ const active=$('.design-detail')?.dataset.id,dy=$('.design-detail')?.scrollTop||0
+ $('#app').innerHTML=page==='setup'?wizard():`<div class="window main ${drawer?'drawer':''}">${nav()}<main class="page">
+ <div class="ttl tools">${ib('sidebar','box','侧栏','expand')}<span class="context">${esc(heading())}</span><div class="push"></div>${ib('retry','refresh-cw','重新检测') }${ib('go:settings','slider','偏好设置')}</div>
+ ${['files','star','group'].includes(page)?list():`<div class="scroll ${page==='tasks'?'task-center':''}">${({tasks:taskCenter,settings,help,connect,storage:storagePage})[page]()}</div>`}</main></div>`
+ if($('.scroll,.filebody'))$('.scroll,.filebody').scrollTop=sc
+ if($('.tasklist,.design-list'))$('.tasklist,.design-list').scrollTop=ts
+ if(page==='tasks'){
+  if(active&&active===$('.design-detail')?.dataset.id)$('.design-detail').scrollTop=dy
+  loadDesignMedia($('#app'))
+ }
+ if(caret!==null&&$('#search')){$('#search').focus();$('#search').setSelectionRange(caret,caret)}
+}
+function close(){resetImport();$('#layer').classList.remove('suspended');dialog='';$('#layer').innerHTML='';paint()}
+function go(k){$('#toast').hidden=true;drawer=false;filter=query='';page=k;close();if($('.scroll,.filebody'))$('.scroll,.filebody').scrollTop=0}
+function modal(kind,k){
+ const f=file(k),select=`<select id="folder" aria-label="文件分组"><option value="">未分组</option>${s.groups.map(g=>`<option ${g===(f?.group??(page==='group'?group:''))?'selected':''}>${esc(g)}</option>`).join('')}</select>`
+ let title='',body='',ok='',label=''
+ const prompt=(h,b,a,l)=>{title=h;body=b;ok=a;label=l}
+ switch(kind){
+ case 'add':prompt('添加文件',`<p>粘贴文件、分支或画板链接，每行一个。${s.cloud?'添加主文件后会发现可访问的分支。':'未连接云端，可手动添加分支链接。'}</p><textarea id="links" rows="4" spellcheck="false" placeholder="https://www.figma.com/design/…"></textarea><label class="field">文件分组 ${select}</label>`,'save','添加文件');break
+ case 'group':prompt('新建分组','<input class="fieldinput" id="group" placeholder="输入分组名称" maxlength="24">','savegroup','创建');break
+ case 'move':prompt('移动到分组','<p>'+esc(f.name)+'</p>'+select,'saveMove:'+k,'保存');break
+ case 'detail':title='文件详情';body=fileDetails(f);break
+ case 'alias':prompt('编辑别名',`<p>${f.parent?'分支':'文件'}原名　${esc(f.branchName||f.originalName||f.name)}</p>
+ <label for="alias">本地别名</label><input id="alias" class="fieldinput" maxlength="72" value="${esc(f.alias)}" placeholder="输入名称，留空可恢复原名">
+ <p>别名会同步显示在 Mac 和插件中，Figma 文件原名保持不变。</p>`,'saveAlias:'+k,'保存');break
+ case 'about':title='关于 Figma Link';body=`<div class="about">${logo(76)}<h2>Figma Link 3</h2><p>版本 ${versionText()}</p>${row('Figma 插件','随附版本','layers','3.1.0')}</div>`;break
+ case 'guide':title='连接本地插件';body=`<div class="infobox"><b>运行 Figma Link 3.1.0</b><p>${s.waiting?'插件已连到本机。回到 Figma 核对文件，点击「确认关联当前文件」。':'在目标文件运行 Figma Link 3.1.0，核对文件后点击「确认关联当前文件」。'}${esc(s.pluginWarning)}</p>${btn('figma','打开 Figma','arrow-up-right','primary')}</div>
+ <details class="infobox"><summary>升级已导入的 2.0 插件</summary><p>先退出旧助手，点击下方升级按钮。原插件会自动备份。关闭文件中正在运行的插件，再重新运行。</p>${btn('upgrade','升级已导入插件','refresh-cw')}</details>
+ <div class="infobox"><b>首次导入或找不到旧插件</b><p>点击「定位插件」，在 Figma 中打开 Plugins → Development → Import plugin from manifest，选择刚定位的 manifest.json。</p>${btn('finder','定位插件','folder')}</div>
+`;break
+ case 'oauth':prompt('授权 Figma 云端读取',`<p>只申请读取文件内容的权限。没有注册 OAuth 应用时，可直接使用本地插件。</p>
+ ${s.authError?'<div class="note">'+esc(s.authError)+'</div>':''}
+ ${s.configured?'':'<div class="infobox">OAuth 应用回调地址<br><code>http://127.0.0.1:17454/figma/callback</code><br>所需权限　file_content:read</div><input id="client" class="fieldinput" placeholder="Client ID" autocomplete="off"><input id="secret" type="password" class="fieldinput" placeholder="Client Secret" autocomplete="off">'}
+ <p>授权信息存入此 Mac 的钥匙串。</p>${btn('local','使用本地插件','','linkbtn')}`,'authorize','前往 Figma 授权');break
+ case 'upgrade':prompt('升级已导入的插件？','<p>仅更新旧版默认目录里的 Figma Link。应用会先备份 2.0 插件，保留原安装包。</p>','confirmUpgrade','备份并升级');break
+ case 'disconnect':case 'remove':{
+  let l=kind==='disconnect'?'断开连接':'移除文件'
+  prompt(l+'？',`<p>停止访问「${esc(filePath(f))}」，清除设计缓存。${kind==='disconnect'?'关联记录保留，之后需手动重连。':'同时删除关联记录。'}原始 Figma 文件保留。${s.files.some(x=>x.parent===f.key)?'已关联的分支仍可独立使用。':''}</p>`,'confirm:'+kind+':'+k,l);break}
+ case 'logout':prompt('断开云端授权？','<p>删除 Mac 钥匙串中的本应用授权信息及设计缓存，保留本地插件连接。可在 Figma 账号设置中撤销应用权限。</p>','confirm:logout','确认断开');break
+ case 'quit':prompt('退出 Figma Link？','<p>后台连接将暂停。仅关闭窗口时，助手会继续运行。</p>','confirm:quit','退出助手');break
+ }
+ showDialog(kind,title,body,ok?btn('close','取消')+btn(ok,label,'',kind==='disconnect'||kind==='remove'?'primary destructive':'primary'):'')
+}
+function showDialog(kind,title,body,actions='',css=''){
+ dialog=kind
+ $('#layer').innerHTML=`<div class="shade"><section class="dialog ${css}" role="dialog" aria-modal="true"><div class="split"><h2>${title}</h2>${ib('close','x','关闭')}</div>${body}<div id="error" role="alert"></div>${actions?`<div class="actions">${actions}</div>`:''}</section></div>`
+ $('.dialog textarea,.dialog input')?.focus()
+}
+async function action(x,anchor){
+ let [a,b,...tail]=x.split(':'),k=tail.join(':')
+ if(a.startsWith('design-'))return designAction(a.slice(7),b,k)
+ switch(a){
+ case 'more':return fileMenu(file(b),anchor)
+ case 'fold':if(collapsedFiles.has(b))collapsedFiles.delete(b);else collapsedFiles.add(b);break
+ case 'saveAlias':await sync('alias',{key:b,alias:$('#alias').value.trim()});close();return toast('已更新本地别名')
+ case 'connect':await sync('connect',{key:b});close();return toast('请在「'+fileLabel(file(b))+'」中运行 Figma Link，核对后确认关联。')
+ case 'branches':case 'adopt':await sync(a,{key:b});return modal('detail',b)
+ case 'close':return close()
+ case 'go':return go(b)
+ case 'next':setup=1;break
+ case 'local':if(page==='setup')setup=2;paint();return modal('guide')
+ case 'finish':await sync('ready');return go('files')
+ case 'folder':group=s.groups[+b];return go('group')
+ case 'clear':filter=query='';break
+ case 'sidebar':drawer=!drawer;break
+ case 'grid':case 'list':grid=a==='grid';break
+ case 'sort':reverse=!reverse;break
+ case 'task':tid=b;break
+ case 'save':await sync('add',{links:$('#links').value,group:$('#folder').value});go('files');return toast('文件已添加。点击「连接插件」完成关联。')
+ case 'savegroup':group=$('#group').value.trim();await sync('group',{group});return go('group')
+ case 'saveMove':await sync('move',{key:b,group:$('#folder').value});return close()
+ case 'toggle':await sync('prefs',{[b]:!s[b]});break
+ case 'answer':await sync('answer',{id:shownReview,answer:b});break
+ case 'stop':await sync('stop',{id:b});break
+ case 'star':await sync(a,{key:b});break
+ case 'reconnect':await sync(a,{key:b});return modal('detail',b)
+ case 'check':await sync(a,{key:b});return modal('detail',b)
+ case 'play':case 'visit':await sync('visit',a==='play'?{key:b,node:k,play:true}:{key:b,node:k});return close()
+ case 'confirm':await sync(b,{key:k});close();if(b==='quit')$('#app').innerHTML='<div class="empty">Figma Link 已退出</div>';return
+ case 'confirmUpgrade':await sync('upgrade');close();return toast('升级完成，请在 Figma 中重新运行插件。')
+ case 'authorize':await sync('authorize',{client:$('#client')?.value,secret:$('#secret')?.value});close();return toast('请在浏览器中完成 Figma 授权。')
+ case 'finder':case 'figma':await sync(a);return
+ case 'retry':await sync(a);toast('已发起连接检测');break
+ default:return modal(a,b)
+ }
+ paint()
+}
+function report(e){if($('#error'))$('#error').textContent=e.message;else toast(e.message)}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-a]');if(locked||!b||b.disabled)return
+ locked=true;b.setAttribute('aria-busy','true')
+ try{dismissMenu();await action(b.dataset.a,b)}catch(e){report(e)}finally{locked=false;b.removeAttribute('aria-busy')}
+})
+document.addEventListener('compositionstart',()=>{composing=true})
+document.addEventListener('compositionend',()=>{composing=false})
+document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;searchFiles()}})
+document.addEventListener('change',e=>{
+ if(e.target.id==='filter'){filter=e.target.value;paint()}
+ if(e.target.id==='theme')sync('prefs',{theme:e.target.value}).catch(report)
+})
+document.addEventListener('keydown',e=>{
+ if(e.isComposing)return
+ if(e.key==='Escape'){drawer=false;close()}
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&!dialog){e.preventDefault();$('#search')?.focus()}
+ if(e.key==='Enter'&&['group','alias'].includes(dialog))$('.dialog .primary')?.click()
+})
+window.goNative=async k=>{
+ if(!s){queuedMenu=k;return}
+ if(k==='tasks'&&!s.review){
+  const latest=s.designs[0]
+  designTab=s.tasks[0]?.at>(latest?.created||0)?'records':latest?.state||'pending'
+  selectedDesign=latest?.id||''
+ }
+ if(k==='tasks'&&dialog){page='tasks';paint();return}
+ if(k==='result'){
+  const newest=s.designs.find(j=>j.state==='done'&&j.results?.length&&file(j.target)&&!file(j.target).off)
+  if(newest&&(!s.tasks[0]?.Done||!s.tasks[0].Results?.length||s.tasks[0].at<=newest.created))return action('visit:'+newest.target+':'+newest.results[0].id).catch(report)
+  let t=s.tasks[0]
+  if(t?.Done&&t.Results?.length&&file(t.Key)&&!file(t.Key).off)return action('visit:'+t.Key+':'+t.Results[0]).catch(report)
+  k='tasks'
+ }
+ if(k==='add'||k==='quit')return modal(k)
+ if(Object.hasOwnProperty.call(titles,k))go(k)
+}
+system.addEventListener('change',()=>s&&paint())
+async function refresh(){
+ if(!locked)try{await sync()}catch(e){
+  if(desktop)$('#down').textContent='本机助手连接中断，正在自动重试。'
+  $('#down').hidden=false
+ }
+ clearTimeout(refreshTimer)
+ refreshTimer=setTimeout(refresh,1800)
+}
+refresh()
+</script></body></html>

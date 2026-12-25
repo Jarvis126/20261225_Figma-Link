@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Figma Link · 连接中心</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#172538;font:14px/1.65 Inter,"PingFang SC","Noto Sans CJK SC",sans-serif;--dim:#687489;--green:#007960;--line:#e4e8ed}
+header{background:#fff;border-bottom:1px solid var(--line)}main,.top{width:min(1080px,92%);margin:auto}.top,.row,.link,.icon,button,nav,.flow,.status,.slot,.step{display:flex;align-items:center}
+.top{height:72px;gap:11px}.brand{font-size:21px;letter-spacing:-.7px;font-weight:700}.logo{width:34px;height:34px}nav{margin-left:32px;gap:6px}.push{margin-left:auto}
+button{font:inherit;font-size:14px;justify-content:center;border-radius:9px;background:#fff;color:#34445b;cursor:pointer;padding:9px 15px;border:1px solid var(--line);gap:8px;font-weight:520}
+button:hover{filter:brightness(.96)}button:focus-visible{outline:3px solid #66bfab}button:disabled{cursor:wait;opacity:.6}
+.ghost{background:transparent;border-color:transparent}.ghost:hover{background:#f2f5f8}.primary{background:#107962;color:white;border-color:#107962}
+nav .active{background:#eaf6f2;color:var(--green)}.hero{padding:33px 0 22px;gap:16px}h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.45;letter-spacing:-.6px}h2{font-size:17px}h3{font-size:16px}p,small{color:var(--dim)}p{margin-top:5px}small{font-size:12px}
+.card{background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px #19243a04;border-radius:18px}.network{overflow:hidden}.nettop{padding:17px 24px;border-bottom:1px solid #eef1f3;justify-content:space-between}
+.status{gap:7px;font-size:13px;color:var(--dim)}.status:before{content:'';width:7px;height:7px;flex-shrink:0;background:#a2adbd;border-radius:50%}.ok{color:var(--green)}.ok:before{background:#19ac81;box-shadow:0 0 0 3px #e1f8ef}.wait{color:#9f650e}.wait:before{background:#eaa833}.error{color:#ad422c}.error:before{background:#da634d}
+.flow{padding:27px 5% 30px;justify-content:space-between;background:radial-gradient(#dbe3eb88 .9px,transparent .9px) 0 0/16px 16px,linear-gradient(112deg,#f9fcfb,#fff)}
+.station{width:138px;flex:none;text-align:center}.icon{width:54px;height:54px;background:#fff;border:1px solid #dee5eb;border-radius:16px;justify-content:center;box-shadow:0 4px 10px #142c4010;margin:auto;color:#324359}.icon svg{width:26px;height:26px}.station strong{font-size:15px;display:block;margin:9px auto 2px}.station .status{justify-content:center}
+.wire{flex:1;margin-left:-34px;margin-right:-34px;margin-top:-57px;border-top:2px dashed #d1dbe4;position:relative}
+.wire.live{border-top:2px solid #9adcca}.live:before{content:'';display:block;position:absolute;top:-4px;width:7px;height:7px;border-radius:50%;background:#22b28a;animation:hop 3s linear infinite alternate}
+@keyframes hop{0%{left:1%}100%{left:95%}}@media(prefers-reduced-motion:reduce){.live:before{animation:none;left:50%}}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:22px;margin-top:22px}.column{padding:24px;min-width:0}.row{gap:10px}.tag{font-size:12px;border-radius:6px;color:#4f6377;background:#f0f3f7;padding:2px 8px}.count{font-weight:600}
+.step{align-items:flex-start;margin-top:18px;gap:12px}.step b{min-width:25px;text-align:center;font:600 13px/25px Inter,Arial;border-radius:50%;background:#eff3f6;color:#67778a}
+.step strong{font-size:14px;font-weight:600}.step p{font-size:13px;line-height:1.7}.step b.now{background:#157d67;color:#fff}.step b.done{background:#e3f6ee;color:#08745a}
+.act{margin-top:22px;display:flex;gap:7px;flex-wrap:wrap}.act button{font-size:13px}
+#files{margin-top:12px}.empty{padding:30px 0 15px;text-align:center}.empty svg{width:100px;height:70px}.empty p{font-size:13px;margin:6px auto 0;max-width:300px}.slot{gap:13px;padding:15px 0;border-top:1px solid var(--line)}.slot .icon{width:37px;height:40px;margin:0;border-radius:9px;box-shadow:none;background:#eef6ff;color:#4174a9;border:0;flex:none}.slot .icon svg{width:21px}.slot strong,.slot small{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}.slot .status{font-size:12px;flex-shrink:0}
+#alert{background:#fff9ec;border-radius:12px;margin-top:15px;padding:15px 20px;display:flex;align-items:center;gap:16px;font-size:13px}#alert p{color:#7b5c2a}
+footer{display:flex;justify-content:space-between;align-items:center;padding:16px 0 27px;font-size:12px;color:#798598}footer button{font-size:12px}
+kbd,code{font:12px ui-monospace,Menlo,monospace;color:#2c4a65;background:#eef3f7;border-radius:5px;padding:2px 5px;overflow-wrap:anywhere}#help{padding:30px}details{padding:17px 0;border-bottom:1px solid var(--line)}details p{margin:9px 0}summary{font-weight:600;cursor:pointer}svg{vertical-align:middle}button svg{width:17px;height:17px}.narrow{min-width:0}#tip{margin:16px 0 0;color:var(--green);font-size:13px}#last{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}@media(max-width:850px){.grid{grid-template-columns:1fr}.flow{padding:20px 2%}.station{width:105px}.wire{margin-inline:-17px}}@media(max-width:600px){.top{height:64px;gap:5px}.brand{font-size:17px}nav{margin-left:auto;gap:0}nav button{font-size:12px;padding:8px}.top>.push{display:none}.hero{padding:20px 0 16px;align-items:start}h1{font-size:22px}.hero p{font-size:13px}.hero button{padding:7px;flex-shrink:0;font-size:12px}.flow{display:grid;grid-template-columns:1fr 1fr;gap:22px}.wire{display:none}.station{width:100%}.column{padding:17px}.grid{gap:14px;margin-top:14px}.nettop{padding:14px}.act{gap:5px}#help{padding:20px}.tag{font-size:11px}footer small{max-width:71%}}
+</style>
+<header><div class="top"><svg viewBox="0 0 24 24" class="logo" fill="none"><rect width="24" height="24" rx="7" fill="#19293b"/><path d="M11 6H8.7A3.7 3.7 0 0 0 5 9.7v0A3.7 3.7 0 0 0 8.7 13H14" stroke="#79e0c6" stroke-width="2" stroke-linecap="round"/><path d="M13 18h2.3a3.7 3.7 0 1 0 0-7H10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span class="brand">Figma Link</span><nav><button class="ghost active" id="homeNav">连接中心</button><button class="ghost" id="helpNav">使用指南</button></nav><small class="push">Mac 桌面助手　·　2.0</small></div></header>
+<main>
+<div class="row hero"><div><h1 id="headline">正在检查连接</h1><p id="intro">正在识别这台 Mac 和 Codex 的运行环境。</p></div><button class="push" id="retry"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11A8 8 0 1 0 18 18M20 5v6h-6"/></svg>重新检测</button></div>
+<section id="home">
+<div class="card network"><div class="row nettop"><div class="status" id="monitor">正在启动</div><small id="last">等待首次检测</small></div>
+<div class="flow">
+<div class="station"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M1 20h22M10 17v3h4v-3"/></svg></div><strong>这台 Mac</strong><div class="status" id="local">检测中</div></div>
+<div class="wire"></div>
+<div class="station"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect width="18" height="7" x="3" y="3" rx="2"/><rect width="18" height="7" x="3" y="14" rx="2"/><path d="M7 6.5h.5M7 17.5h.5M16 6.5h1M16 17.5h1"/></svg></div><strong id="serverName">远程开发机</strong><div class="status" id="server">检测中</div></div>
+<div class="wire"></div>
+<div class="station"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></div><strong>Codex</strong><div class="status" id="codex">检测中</div></div>
+<div class="wire"></div>
+<div class="station"><div class="icon"><svg viewBox="0 0 24 24"><path fill="#f24e1e" d="M12 1H8a3.7 3.7 0 0 0 0 7.4h4Z"/><path fill="#ff7262" d="M12 1h4a3.7 3.7 0 0 1 0 7.4h-4Z"/><path fill="#a259ff" d="M12 8.4H8a3.7 3.7 0 0 0 0 7.4h4Z"/><circle cx="15.7" cy="12.1" r="3.7" fill="#1abcfe"/><path fill="#0acf83" d="M12 15.8H8.3a3.7 3.7 0 1 0 3.7 3.7Z"/></svg></div><strong>Figma 文件</strong><div class="status" id="fig">等待授权</div></div>
+</div></div>
+<div id="alert" hidden><div><strong id="warning"></strong><p id="detail"></p></div><button class="push primary" id="localMode" hidden>连接本机 Codex</button></div>
+<div class="grid">
+<section class="card column"><div class="row"><h2 id="stepTitle">首次连接</h2><span class="tag push" id="phase">只需导入一次插件</span></div>
+<div class="step"><b id="s1" class="now">1</b><div><strong>在 Figma 导入插件</strong><p>进入 Design 模式，按 <kbd>⌘ K</kbd> 搜索 <code>Import plugin from manifest</code>，选择下方按钮定位的 <code>manifest.json</code>。</p></div></div>
+<div class="step"><b id="s2">2</b><div><strong>打开规范稿，选择只读</strong><p>选中参考画板，按 <kbd>⌘ K</kbd> 运行 Figma Link，点击「连接规范稿」。</p></div></div>
+<div class="step"><b id="s3">3</b><div><strong>在设计稿允许新增画板</strong><p>在目标文件里运行同一个插件，选「设计稿」，点击「允许本次新增画板」。原稿会保留。</p></div></div>
+<div class="act"><button class="primary" id="finder">在 Finder 中定位插件</button><button id="figma">打开 Figma</button></div>
+<div id="tip" role="status"></div>
+</section>
+<section class="card column"><div class="row"><h2>已连接文件</h2><div id="number" class="tag count">0</div><small class="push">实时更新</small></div>
+<div id="files"></div>
+<div class="empty" id="empty"><svg viewBox="0 0 110 72" fill="none"><rect x="22" y="16" width="45" height="47" rx="7" transform="rotate(-13 22 16)" fill="#e2ebf3" stroke="#c7d5e3"/><rect x="40" y="6" width="49" height="57" rx="8" fill="#fff" stroke="#bdcddc" stroke-width="1.5"/><rect x="49" y="15" width="31" height="13" rx="3" fill="#d6f2ec"/><path d="M50 36h28m-28 7h19" stroke="#c7d3df" stroke-width="3" stroke-linecap="round"/><circle cx="84" cy="54" r="12" fill="#167b65"/><path d="M79 54h10m-5-5v10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><h3>等待第一份文件</h3><p>在 Figma 里运行插件并选择角色后，文件名、页面和权限会显示在这里。</p></div>
+<div id="ready" hidden><div style="height:12px"></div><strong>接下来可以这样告诉 Codex</strong><p id="prompt"></p></div>
+</section></div>
+</section>
+<section id="help" class="card" hidden>
+<h2>使用指南</h2>
+<details open><summary>第一次使用，从哪里开始？</summary><p>让应用保持运行。在「连接中心」点击「在 Finder 中定位插件」。在 Figma 桌面版的设计文件里，通过 Plugins → Development → Import plugin from manifest 选择高亮的 manifest.json。若选择窗口中定位困难，可以从 Finder 把文件拖到选择窗口。后续直接运行 Figma Link 即可。</p><p>如曾导入旧版，选择本应用定位的新版文件并重新打开插件。开发插件需要桌面版及相应权限。组织禁止导入时请联系管理员。</p></details>
+<details><summary>我需要输入配对码吗？</summary><p>已登记的专属版会自动使用这台 Mac 上原有的设备证书。通用版可以连接本机 Codex，或复用本机有效的远程设置。页面不会要求你输入或发送密钥。请勿分享应用运行时的插件目录。</p></details>
+<details><summary>为什么要打开两份文件？</summary><p>一份提供设计规范，一份允许新增画板。参考稿只读。跨文件复用已发布组件还需要相应的组件库权限。后台标签暂停时，可以先让 Codex 用 figma_spec 保存参考快照，再切换到目标文件。快照在内存保留 30 分钟。</p></details>
+<details><summary>连接断开，如何恢复？</summary><p>短暂断网后会自动重试。确认已接入办公网络并在正确机器上打开 Codex 新会话。若退出了 Figma 或关掉插件，请重新打开并选择文件角色。若证书失效，需要重新登记设备。</p></details>
+<details><summary>如何停止连接？</summary><p>单个文件可点击 Figma 插件的停止按钮。关闭浏览器页面不影响后台运行，双击应用可重新打开页面。「退出助手」会断开本机服务。关闭后，开发机的旧会话最多保留 35 秒。</p></details>
+</section>
+<footer><small>控制台仅在本机打开。关闭网页后，助手会继续运行。</small><button class="ghost" id="quit">退出助手</button></footer>
+</main>
+<script>
+const $=s=>document.getElementById(s),all=s=>Array.from(document.querySelectorAll(s))
+const key=location.hash.slice(1)||sessionStorage.getItem('link')||''
+if(key){sessionStorage.setItem('link',key);history.replaceState(null,'','/')}
+let stopped=false,updating=false,lastAction=0
+const api=async name=>{const r=await fetch('/'+name,{method:'POST',headers:{'X-Link-Session':key},credentials:'omit',redirect:'error',cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json()}
+function change(help){$('home').hidden=help;$('help').hidden=!help;$('homeNav').classList.toggle('active',!help);$('helpNav').classList.toggle('active',help)}
+$('homeNav').onclick=()=>change(false);$('helpNav').onclick=()=>change(true)
+function light(id,label,k=''){const el=$(id);el.textContent=label;el.className='status '+k}
+const issues={
+ choose:['选择本机模式','将为当前用户的 Codex 注册 Figma Link。已配置开发机的同事请打开自己的专属版。'],
+ occupied:['检测到另一个连接助手','请关闭旧版连接助手窗口。端口释放后，这里会自动继续。'],
+ offline:['暂时无法访问开发机','请确认 Mac 已接入公司网络。助手每隔几秒自动重连。'],
+ denied:['开发机未认可这台设备','确认正在使用自己的专属版，请让管理员核对设备授权。'],
+ device:['此 Mac 没有对应的设备证书','请使用已登记的 Mac。换机或移除证书后，需要重新登记设备。'],
+ cert:['设备证书过期或系统时间不正确','请核对日期和时间，必要时联系管理员更新设备证书。'],
+ profile:['开发机信息不完整','请使用完整的专属应用。'],
+ config:['无法配置本机 Codex','请核对当前用户的 Codex 安装和同名的 figma_link 配置。'],
+ install:['无法准备插件文件','请确保解压完整，应用可以写入当前用户的 Application Support 文件夹。'],
+ stopped:['助手已关闭','双击 Figma Link 应用即可重新开启。']
+}
+function render(d){
+ const err=issues[d.problem],docs=d.sessions||[],n=docs.length,live=docs.filter(x=>x.age<15),ref=live.some(x=>x.role==='reference'),design=live.some(x=>x.role==='design'),ok=ref&&design&&d.mcp
+ $('headline').textContent=ok?'可以开始设计了':err?err[0]:!d.connected?'正在连接':!d.mcp?'等待 Codex 上线':!ref&&!design?'连接你的设计文件':!ref?'再连接一份规范稿':'再连接一份设计稿'
+ $('intro').textContent=ok?'现在可以让 Codex 查找规范、绘制画板并检查布局。':err?'请查看下方的处理建议。':!d.connected?'应用会自动识别你的设备。':!d.mcp?'请在对应机器上打开新的 Codex 会话。':'设备已自动连接。只需在 Figma 中选择要使用的文件。'
+ $('serverName').textContent=d.mode==='local'?'本机服务':'远程开发机'
+ light('monitor',stopped?'已停止':d.problem==='stopped'?'等待助手恢复':'自动检测中',d.connected?'ok':'wait')
+ light('local',d.mac?'助手运行中':'等待启动',d.mac?'ok':'wait')
+ light('server',d.connected?'已连接':d.problem==='offline'?'正在重连':'等待连接',d.connected?'ok':err?'wait':'')
+ light('codex',d.mcp?'在线':'等待连接',d.mcp?'ok':'')
+ light('fig',live.length?live.length+' 个文件在线':'等待授权',live.length?'ok':'')
+ all('.wire').forEach((e,i)=>e.classList.toggle('live',!![d.connected,d.mcp,d.mcp&&live.length][i]))
+ $('last').textContent=d.updated?'上次检测 '+d.updated:'等待检测'
+ $('alert').hidden=!err;$('localMode').hidden=d.problem!=='choose'
+ if(err){$('warning').textContent=err[0];$('detail').textContent=err[1]}
+ $('files').replaceChildren();$('number').textContent=n;$('empty').hidden=!!n
+ docs.forEach(x=>{
+  const row=document.createElement('div');row.className='slot'
+  row.innerHTML='<div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 13h6M9 17h4"/></svg></div><div class="narrow"><strong></strong><small></small></div><span class="push status ok"></span>'
+  row.querySelector('strong').textContent=x.file;row.querySelector('small').textContent=x.page+' · '+(x.role==='reference'?'规范稿 · 只读':'设计稿 · 允许新增')
+  row.querySelector('span').textContent=x.busy?'执行中':x.age>=15?'等待唤醒':'已连接'
+  if(x.age>=15)row.querySelector('span').className='push status wait'
+  $('files').append(row)
+ })
+ const steps=[!!n,ref,design]
+ steps.forEach((done,i)=>{const b=$('s'+(i+1));b.className=done?'done':i===steps.indexOf(false)?'now':'';b.textContent=done?'✓':String(i+1)})
+ $('stepTitle').textContent=n?'文件连接步骤':'首次连接'
+ $('phase').textContent=n?steps.filter(Boolean).length+' / 3 完成':'只需导入一次插件'
+ $('ready').hidden=!live.length
+ $('prompt').textContent=ok?'请按参考画板规范在设计稿旁创建可编辑的新画板。完成后读回、截图并检查自动布局。':'请用 figma_link 确认在线文件、角色和选中画板。'
+}
+async function sync(){if(updating||stopped)return;updating=true;try{const d=await api('state');if(!stopped)render(d)}catch(e){if(!stopped)render({problem:'stopped'})}finally{updating=false}}
+for(const [id,op,msg] of [['retry','retry','已重新检测连接。'],['finder','finder','已在 Finder 中选中 manifest.json，接下来请在 Figma 导入。'],['figma','figma','已请求打开 Figma。'],['localMode','local','正在配置本机 Codex。'],['quit','quit','']]){
+ $(id).onclick=async()=>{if(op==='quit'&&!confirm('退出后，所有文件都会断开。确认退出助手？'))return
+ try{await api(op);if(op==='quit'){stopped=true;render({problem:'stopped'});$('quit').hidden=true;return}
+ $('tip').textContent=msg;clearTimeout(lastAction);lastAction=setTimeout(()=>$('tip').textContent='',6500);setTimeout(sync,350)
+ }catch(e){$('tip').textContent='操作未完成，请确认应用和 Figma 已打开。'}}
+}
+sync();setInterval(sync,2300)
+</script></html>

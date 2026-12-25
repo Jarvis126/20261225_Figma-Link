@@ -1,0 +1,23 @@
+body,#app{background:var(--bg);height:100vh;color:var(--ink)}
+.window,.window.setup{max-width:none;max-height:none;border-radius:0;box-shadow:none}
+.setup .center{width:min(380px,100%)}.sidebar{background:var(--side);padding-top:24px}
+.brand{padding-bottom:24px}
+.tools .context{margin:0}
+.thumb{display:grid;place-items:center;background:linear-gradient(120deg,hsl(var(--h),74%,93%),hsl(var(--h),75%,85%));color:hsl(var(--h),64%,42%);border-radius:8px}
+.covergrid .thumb svg{width:48px;height:48px}
+.empty{min-height:310px}
+.dialog{background:var(--bg);border-radius:16px;box-shadow:var(--shade);max-width:calc(100vw - 30px);max-height:calc(100vh - 38px);overflow:auto;overflow-wrap:anywhere}
+.dialog .buttons{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+button.red{color:var(--red)}
+#toast{bottom:22px;pointer-events:none}
+#down{position:fixed;top:8px;left:50%;transform:translateX(-50%);background:var(--peach);color:var(--orange);border-radius:10px;padding:10px 16px;z-index:90}
+.wizard{max-width:720px;margin:auto}.setupcard .split+.split{margin-top:11px}
+.note .actions{display:flex;align-items:center;gap:8px}.note .actions button{display:flex}
+.tasklist .taskitem small,.tasklist .taskitem strong{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.taskdetail{overflow-wrap:anywhere}.taskdetail .split{flex-wrap:wrap}.note+.twopane{margin-top:15px}
+.resultbtn{margin-right:12px}.tasklist{overflow:auto;max-height:calc(100vh - 172px)}
+@media(max-width:800px){.tasklist{max-height:none}.brand{padding-top:15px}}
+#filter{color:var(--sub);border-color:transparent}.navlabel{flex-shrink:0}.note{overflow-wrap:anywhere}
+
+#layer.suspended{display:none}
+.linkReminder{margin:0 0 12px;padding:10px 14px;border-radius:8px;background:var(--tint);color:var(--blue);font-size:13px}.dialog summary{cursor:pointer;font-weight:600}

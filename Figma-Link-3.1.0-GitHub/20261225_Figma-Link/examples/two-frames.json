@@ -1,0 +1,68 @@
+{
+  "name": "个人中心",
+  "series": "profile",
+  "version": "V1",
+  "requestId": "profile-v1-001",
+  "mode": "pending",
+  "frames": [
+    {
+      "type": "FRAME",
+      "name": "个人中心首页",
+      "width": 375,
+      "height": 812,
+      "fill": "#FFFFFF",
+      "layout": "VERTICAL",
+      "padding": [
+        40,
+        24,
+        24,
+        24
+      ],
+      "children": [
+        {
+          "type": "FRAME",
+          "name": "编辑按钮",
+          "ref": "edit",
+          "width": 327,
+          "height": 44,
+          "radius": 12,
+          "fill": "#235EEB",
+          "layout": "HORIZONTAL",
+          "align": "CENTER",
+          "cross": "CENTER",
+          "children": [
+            {
+              "type": "TEXT",
+              "name": "按钮文字",
+              "text": "编辑资料",
+              "fontFamily": "PingFang SC",
+              "fontStyle": "Medium",
+              "size": 16,
+              "color": "#FFFFFF",
+              "fallbackFonts": [
+                {
+                  "family": "Noto Sans CJK SC",
+                  "style": "Medium"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "FRAME",
+      "name": "编辑资料",
+      "ref": "form",
+      "width": 375,
+      "height": 812,
+      "fill": "#FFFFFF"
+    }
+  ],
+  "links": [
+    {
+      "from": "edit",
+      "to": "form"
+    }
+  ]
+}
